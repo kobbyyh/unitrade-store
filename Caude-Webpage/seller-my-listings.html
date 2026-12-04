@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>My Listings - Unitrade</title>
+    <link rel="icon" type="image/png" href="./images/app_logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="js/secure-config.js"></script>
+    
+    <style>
+        .head-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+            margin-bottom: 26px
+        }
+
+        .stat {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            padding: 20px 24px
+        }
+
+        .stat span {
+            color: var(--mute);
+            font-weight: 700;
+            font-size: 14px
+        }
+
+        .stat b {
+            display: block;
+            font-size: clamp(26px, 3.2vw, 34px);
+            font-weight: 800;
+            letter-spacing: -.04em;
+            line-height: 1.2;
+            margin-top: 4px
+        }
+
+        .stat.hot {
+            background: var(--or);
+            border-color: var(--or);
+            color: var(--on-or)
+        }
+
+        .stat.hot span {
+            color: rgba(26, 10, 0, .75)
+        }
+
+        .listings {
+            display: grid;
+            gap: 12px;
+            padding-bottom: 80px
+        }
+
+        .item {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            padding: 14px 20px 14px 14px
+        }
+
+        @media(max-width:700px) {
+            .item {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 14px
+            }
+        }
+
+        .thumb {
+            width: 96px;
+            height: 96px;
+            border-radius: 20px;
+            background: var(--peach);
+            display: grid;
+            place-items: center;
+            font-size: 36px;
+            overflow: hidden;
+            flex: none
+        }
+
+        .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        @media(max-width:700px) {
+            .thumb {
+                width: 100%;
+                height: 170px
+            }
+        }
+
+        .info {
+            flex: 1;
+            min-width: 0
+        }
+
+        .info h3 {
+            font-size: 20px;
+            letter-spacing: -.02em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .info .cat {
+            color: var(--mute);
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        .info .desc {
+            color: var(--mute);
+            font-size: 14px;
+            display: -webkit-box;
+            /* -webkit-line-clamp: 2; */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-top: 4px
+        }
+
+        .side {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            flex: none
+        }
+
+        @media(max-width:700px) {
+            .side {
+                align-items: flex-start
+            }
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -.03em
+        }
+
+        .date {
+            color: var(--mute);
+            font-size: 13px
+        }
+
+        .acts {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .acts button,
+        .acts a {
+            border: 2px solid var(--line);
+            background: none;
+            color: var(--ink);
+            font: 700 13px 'Plus Jakarta Sans', sans-serif;
+            padding: 8px 16px;
+            border-radius: 99px;
+            cursor: pointer
+        }
+
+        .acts button:hover,
+        .acts a:hover {
+            border-color: var(--ink)
+        }
+
+        .acts .del {
+            color: var(--err)
+        }
+
+        .acts .del:hover {
+            border-color: var(--err)
+        }
+    </style>
+</head>
+
+<body>
+    <header class="top">
+        <div class="wrap">
+            <div class="nav">
+                <a href="seller-dashboard.html" class="logo" aria-label="Unitrade home"><b>
+                        <img src="./images/app_logo.png" alt="">
+                        </b>unitrade <span style="color: var(--or);">inc.</span></a>
+                <nav class="links" id="links">
+                    <a href="seller-dashboard.html">Dashboard</a>
+                    <a href="seller-my-listings.html" class="on">Listings</a>
+                    <a href="seller-notifications.html">Orders</a>
+                    <a href="buyer-dashboard.html">Buy</a>
+                    <a href="seller-profile-settings.html">Settings</a>
+                    <button id="logout" style="color:var(--err)">Logout</button>
+                </nav>
+                <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="hero head-row">
+            <div>
+                <h1>My listings</h1>
+                <p class="mute">Everything you have posted, in one place.</p>
+            </div>
+            <a href="seller-post-item.html" class="btn btn-or">＋ Add new item</a>
+        </section>
+
+        <section class="stats" aria-label="Your stats">
+            <div class="stat"><span>Total items</span><b id="totalItems">0</b></div>
+            <div class="stat"><span>Available</span><b id="availableItems">0</b></div>
+            <div class="stat"><span>Sold</span><b id="soldItems">0</b></div>
+            <div class="stat hot"><span>Total sales</span><b id="totalSales">GHS 0.00</b></div>
+        </section>
+
+        <div class="chips" id="filters" role="group" aria-label="Filter listings"></div>
+        <div class="listings" id="productsContainer">
+            <div class="state"><span class="spin"></span>
+                <p style="margin-top:14px">Loading your items...</p>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import { getFirestore, collection, query, where, getDocs, updateDoc, doc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        const firebaseConfig = window.SECURE_CONFIG?.firebase || {
+            apiKey: "AIzaSyBzyKtEKbUMt66t9Sfk_onbOcJNic_t5oc",
+            authDomain: "unitrade-d74e9.firebaseapp.com",
+            projectId: "unitrade-d74e9",
+            storageBucket: "unitrade-d74e9.appspot.com",
+            messagingSenderId: "619229942843",
+            appId: "1:619229942843:web:8eced8b46057a24b04f81e",
+            measurementId: "G-6DPM2BCY97"
+        };
+        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+        const auth = getAuth(app), db = getFirestore(app);
+
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const validImg = u => typeof u === 'string' && /^(data:|https?:|blob:)/.test(u);
+        const FILTERS = [['all', 'All'], ['available', 'Available'], ['sold', 'Sold']];
+        const statusOf = p => p.isSold ? 'sold' : (p.isAvailable === false ? 'unavailable' : 'available');
+
+        let currentUser = null, products = [], filter = 'all';
+
+        // ---------- Navigation ----------
+        $('burger').onclick = () => $('burger').setAttribute('aria-expanded', $('links').classList.toggle('open'));
+        $('logout').onclick = async () => {
+            if (!confirm('Are you sure you want to logout?')) return;
+            try { await signOut(auth); location.href = 'index.html'; }
+            catch (e) { console.error('Error signing out:', e); alert('Error signing out. Please try again.'); }
+        };
+
+        // ---------- Data ----------
+        onAuthStateChanged(auth, user => {
+            if (!user) return location.href = 'seller-login.html';
+            if (!user.emailVerified) {
+                alert('Please verify your email before accessing the dashboard.');
+                return location.href = 'email-verification.html';
+            }
+            currentUser = user;
+            loadProducts();
+        });
+
+        async function loadProducts() {
+            try {
+                const snap = await getDocs(query(collection(db, 'items'), where('sellerId', '==', currentUser.uid)));
+                const time = p => p.createdAt?.toDate ? p.createdAt.toDate() : new Date(p.createdAt || 0);
+                products = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => time(b) - time(a));
+                render();
+            } catch (error) {
+                console.error('Error loading seller products:', error);
+                $('productsContainer').innerHTML = `<div class="state"><div class="big">⚠️</div><h3>Could not load items</h3><p>${esc(error.message)}</p></div>`;
+            }
+        }
+
+        // ---------- Rendering ----------
+        function render() {
+            const sold = products.filter(p => p.isSold);
+            $('totalItems').textContent = products.length;
+            $('availableItems').textContent = products.filter(p => p.isAvailable && !p.isSold).length;
+            $('soldItems').textContent = sold.length;
+            $('totalSales').textContent = 'GHS ' + sold.reduce((s, p) => s + Number(p.price || 0), 0).toFixed(2);
+
+            $('filters').innerHTML = FILTERS.map(([key, label]) => {
+                const n = key === 'all' ? products.length : products.filter(p => statusOf(p) === key).length;
+                return `<button class="chip${key === filter ? ' on' : ''}" data-f="${key}">${label}<small>${n}</small></button>`;
+            }).join('');
+
+            const list = filter === 'all' ? products : products.filter(p => statusOf(p) === filter);
+            if (!list.length) {
+                $('productsContainer').innerHTML = `<div class="state"><div class="big">📦</div>
+        <h3>${products.length ? 'Nothing here' : 'No items listed'}</h3>
+        <p>${products.length ? 'Try another filter.' : "You haven't posted any items yet."}</p>
+        ${products.length ? '' : '<a href="seller-post-item.html" class="btn btn-or" style="margin-top:18px">Post your first item</a>'}</div>`;
+                return;
+            }
+
+            $('productsContainer').innerHTML = list.map(p => {
+                const img = (p.imageUrls || []).find(validImg), status = statusOf(p);
+                const date = p.createdAt?.toDate ? p.createdAt.toDate().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+                return `<article class="item">
+        <div class="thumb">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : '🛍️'}</div>
+        <div class="info">
+          <h3>${esc(p.title || p.name || 'Untitled item')}</h3>
+          <span class="cat">${esc(p.category || 'General')}</span>
+          <p class="desc">${esc(p.description || '')}</p>
+        </div>
+        <div class="side">
+          <div class="price">GHS ${Number(p.price || 0).toFixed(2)}</div>
+          <span class="pill s-${status}">${status === 'sold' ? 'Sold' : status === 'unavailable' ? 'Unavailable' : 'Available'}</span>
+          ${date ? `<span class="date">Posted ${esc(date)}</span>` : ''}
+          <div class="acts">
+            <button data-toggle="${esc(p.id)}">${p.isSold ? 'Mark available' : 'Mark sold'}</button>
+            <a href="seller-post-item.html?edit=${encodeURIComponent(p.id)}">Edit</a>
+            <button class="del" data-del="${esc(p.id)}">Delete</button>
+          </div>
+        </div>
+      </article>`;
+            }).join('');
+        }
+
+        $('filters').onclick = e => { const c = e.target.closest('.chip'); if (c) { filter = c.dataset.f; render(); } };
+
+        $('productsContainer').onclick = async e => {
+            const toggle = e.target.closest('[data-toggle]'), del = e.target.closest('[data-del]');
+            try {
+                if (toggle) {
+                    const p = products.find(x => x.id === toggle.dataset.toggle); if (!p) return;
+                    const isSold = !p.isSold;
+                    await updateDoc(doc(db, 'items', p.id), { isSold, isAvailable: !isSold, updatedAt: new Date() });
+                    Object.assign(p, { isSold, isAvailable: !isSold });
+                } else if (del) {
+                    if (!confirm('Are you sure you want to delete this item? This action cannot be undone.')) return;
+                    await deleteDoc(doc(db, 'items', del.dataset.del));
+                    products = products.filter(x => x.id !== del.dataset.del);
+                } else return;
+                render();
+            } catch (error) {
+                console.error('Error updating product:', error);
+                alert('Something went wrong: ' + error.message);
+            }
+        };
+    </script>
+</body>
+
+</html>

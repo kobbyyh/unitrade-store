@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Email Verification - Unitrade</title>
+  <link rel="icon" type="image/png" href="./images/app_logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .center {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .center::before {
+      content: "";
+      position: absolute;
+      width: min(620px, 120vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--peach);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%)
+    }
+
+    .box {
+      position: relative;
+      width: 100%;
+      max-width: 460px
+    }
+
+    .box .logo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 22px
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 36px;
+      padding: 38px 32px;
+      box-shadow: var(--shadow);
+      text-align: center
+    }
+
+    .icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 24px;
+      background: var(--or);
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      margin: 0 auto 20px;
+      transform: rotate(-6deg)
+    }
+
+    .icon.good {
+      background: #16A34A
+    }
+
+    .icon.bad {
+      background: var(--err)
+    }
+
+    .icon .spin {
+      width: 28px;
+      height: 28px;
+      color: var(--on-or)
+    }
+
+    h1 {
+      font-size: clamp(30px, 6vw, 40px)
+    }
+
+    .sub {
+      margin: 12px 0 24px
+    }
+
+    .actions {
+      display: grid;
+      gap: 12px
+    }
+
+    .btn {
+      width: 100%;
+      font-size: 16px;
+      padding: 15px
+    }
+
+    form {
+      text-align: left
+    }
+
+    #msg {
+      margin-bottom: 18px;
+      text-align: left
+    }
+
+    .pw {
+      position: relative
+    }
+
+    .pw .toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: 0;
+      color: var(--or-d);
+      font: 700 14px 'Plus Jakarta Sans', sans-serif;
+      padding: 8px 12px;
+      border-radius: 99px;
+      cursor: pointer
+    }
+
+    .pw .toggle:hover {
+      background: var(--peach)
+    }
+
+    .pw .input {
+      padding-right: 84px
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 18px;
+      color: var(--mute);
+      font-size: 14px;
+      font-weight: 700
+    }
+
+    .back:hover {
+      text-decoration: underline
+    }
+
+    [hidden] {
+      display: none !important
+    }
+  </style>
+</head>
+
+<body>
+  <main class="center">
+    <div class="box">
+      <a href="index.html" class="logo" aria-label="Unitrade home"><b>
+          <img src="./images/app_logo.png" alt="">
+        </b>unitrade <span style="color: var(--or);">inc.</span></a>
+      <div class="card-box">
+        <div class="icon" id="icon"><span class="spin"></span></div>
+        <h1 id="title">Verifying...</h1>
+        <p class="sub mute" id="text">Please wait while we check your link.</p>
+
+        <!-- Choose a new password (only for password reset links) -->
+        <form id="resetForm" hidden novalidate>
+          <div id="msg" class="error" role="alert"></div>
+          <div class="field"><label for="newPassword">New password</label>
+            <div class="pw"><input class="input" type="password" id="newPassword" autocomplete="new-password"
+                required><button type="button" class="toggle" id="togglePw" aria-label="Show password">Show</button>
+            </div>
+            <small>At least 6 characters.</small>
+          </div>
+          <div class="field"><label for="confirmPassword">Confirm new password</label>
+            <input class="input" type="password" id="confirmPassword" autocomplete="new-password" required>
+          </div>
+          <button type="submit" class="btn btn-or" id="resetBtn">Save new password</button>
+        </form>
+
+        <div class="actions" id="actions"></div>
+      </div>
+      <a href="index.html" class="back">&larr; Back to home</a>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+    import { getAuth, applyActionCode, verifyPasswordResetCode, confirmPasswordReset, reload } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+    import { getFirestore, collection, query, where, getDocs, updateDoc, doc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBzyKtEKbUMt66t9Sfk_onbOcJNic_t5oc",
+      authDomain: "unitrade-d74e9.firebaseapp.com",
+      projectId: "unitrade-d74e9",
+      storageBucket: "unitrade-d74e9.firebasestorage.app",
+      messagingSenderId: "619229942843",
+      appId: "1:619229942843:web:8eced8b46057a24b04f81e",
+      measurementId: "G-6DPM2BCY97"
+    };
+    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+    const auth = getAuth(app), db = getFirestore(app);
+
+    const $ = id => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const mode = params.get('mode'), code = params.get('oobCode');
+
+    // One place to change what the card shows: state is 'good', 'bad' or '' (neutral)
+    function show(state, icon, title, text, actions = '') {
+      $('icon').className = 'icon ' + state;
+      $('icon').textContent = icon;
+      $('title').textContent = title;
+      $('text').textContent = text;
+      $('resetForm').hidden = true;
+      $('actions').innerHTML = actions;
+    }
+    const btnOr = (href, label) => `<a class="btn btn-or" href="${href}">${label}</a>`;
+    const btnLine = (href, label) => `<a class="btn btn-line" href="${href}">${label}</a>`;
+
+    function fail(text, actions) {
+      show('bad', '✕', 'Link problem', text, actions || btnOr('buyer-login.html', 'Go to login'));
+    }
+
+    // Signed in on this device? Send sellers to the seller dashboard, everyone else to the buyer one.
+    async function dashboardUrl() {
+      try {
+        await auth.authStateReady();
+        const user = auth.currentUser;
+        if (!user) return null;
+        const snap = await getDocs(query(collection(db, 'users'), where('uid', '==', user.uid)));
+        return !snap.empty && snap.docs[0].data().userType === 'seller' ? 'seller-dashboard.html' : 'buyer-dashboard.html';
+      } catch (error) { console.error(error); return 'buyer-dashboard.html'; }
+    }
+
+    async function onVerified() {
+      // Refresh the signed-in user (if any) and note it on their profile
+      try {
+        await auth.authStateReady();
+        if (auth.currentUser) {
+          await reload(auth.currentUser);
+          const snap = await getDocs(query(collection(db, 'users'), where('email', '==', auth.currentUser.email)));
+          if (!snap.empty) await updateDoc(doc(db, 'users', snap.docs[0].id), { emailVerified: true, updatedAt: new Date() });
+        }
+      } catch (error) { console.error('Could not update the user record:', error); }
+      const next = await dashboardUrl();
+      show('good', '✓', 'Email verified!', 'Your email has been successfully verified.',
+        next ? btnOr(next, 'Continue to dashboard') : btnOr('buyer-login.html', 'Log in to continue'));
+    }
+
+    // ---------- Password reset: choose a new password ----------
+    function startReset(email) {
+      show('', '🔑', 'Choose a new password', `Set a new password for ${email}.`);
+      $('resetForm').hidden = false;
+
+      $('togglePw').onclick = () => {
+        const on = $('newPassword').type === 'password';
+        $('newPassword').type = $('confirmPassword').type = on ? 'text' : 'password';
+        $('togglePw').textContent = on ? 'Hide' : 'Show';
+      };
+
+      const say = text => { $('msg').textContent = text; $('msg').classList.add('show'); };
+      $('resetForm').onsubmit = async e => {
+        e.preventDefault(); $('msg').classList.remove('show');
+        const pw = $('newPassword').value;
+        if (pw.length < 6) return say('New password must be at least 6 characters long.');
+        if (pw !== $('confirmPassword').value) return say('Passwords do not match!');
+
+        const btn = $('resetBtn');
+        btn.innerHTML = '<span class="spin"></span>Saving...'; btn.disabled = true;
+        try {
+          await confirmPasswordReset(auth, code, pw);
+          show('good', '✓', 'Password updated', 'Your password has been changed. You can now log in with it.', btnOr('buyer-login.html', 'Log in as buyer') + btnLine('seller-login.html', 'Log in as seller'));
+        } catch (error) {
+          console.error('Password reset error:', error);
+          if (error.code === 'auth/weak-password') say('That password is too weak. Try a longer one.');
+          else if (error.code === 'auth/expired-action-code' || error.code === 'auth/invalid-action-code') fail('This reset link has expired or was already used.', btnOr('forgot-password.html', 'Request a new link'));
+          else say('Could not update your password. Please try again.');
+          btn.textContent = 'Save new password'; btn.disabled = false;
+        }
+      };
+    }
+
+    // ---------- Work out what this link is for ----------
+    (async function init() {
+      // Links from the old version of the app (token + email in the address)
+      if (!mode && params.get('token') && params.get('email')) {
+        return fail('This link is from an older version of Unitrade and no longer works. Log in and we will send you a fresh verification email.');
+      }
+      if (!mode || !code) return fail('This link is invalid. Please try again.');
+
+      try {
+        if (mode === 'verifyEmail') {
+          await applyActionCode(auth, code);
+          await onVerified();
+        } else if (mode === 'resetPassword') {
+          startReset(await verifyPasswordResetCode(auth, code));
+        } else if (mode === 'recoverEmail') {
+          await applyActionCode(auth, code);
+          show('good', '✓', 'Email restored', 'Your email address has been changed back. If you did not request the change, reset your password now.',
+            btnOr('forgot-password.html', 'Reset my password') + btnLine('buyer-login.html', 'Go to login'));
+        } else {
+          fail('This link is not supported.');
+        }
+      } catch (error) {
+        console.error('Action link error:', error.code, error.message);
+        const expired = error.code === 'auth/expired-action-code' || error.code === 'auth/invalid-action-code';
+        if (mode === 'resetPassword') fail(expired ? 'This reset link has expired or was already used.' : 'Could not check this link. Please try again.', btnOr('forgot-password.html', 'Request a new link'));
+        else fail(expired ? 'This verification link has expired or was already used. Log in to get a new one.' : 'Could not verify your email. Please try again.',
+          btnOr('buyer-login.html', 'Log in') + btnLine('signup.html', 'Sign up again'));
+      }
+    })();
+  </script>
+</body>
+
+</html>

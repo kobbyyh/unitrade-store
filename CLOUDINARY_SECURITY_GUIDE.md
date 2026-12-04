@@ -63,3 +63,7 @@ The system will automatically fall back to the old hardcoded values if environme
 - ✅ Different credentials for different environments
 - ✅ Easy credential rotation
 - ✅ No breaking changes to existing functionality
+
+
+
+

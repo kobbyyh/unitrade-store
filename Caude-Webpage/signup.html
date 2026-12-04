@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Signup - Unitrade</title>
+    <link rel="icon" type="image/png" href="./images/app_logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="js/university-service.js"></script>
+    
+    <style>
+        .shell {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr
+        }
+
+        .main {
+            padding: 32px 24px 60px
+        }
+
+        .box {
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto
+        }
+
+        .box .logo {
+            margin-bottom: 32px
+        }
+
+        h1 {
+            font-size: clamp(36px, 6vw, 52px)
+        }
+
+        .sub {
+            margin: 12px 0 26px
+        }
+
+        .roles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 22px
+        }
+
+        .role {
+            position: relative;
+            display: block;
+            margin: 0;
+            cursor: pointer;
+            background: var(--surface);
+            border: 2px solid var(--line);
+            border-radius: 24px;
+            padding: 18px 16px;
+            text-align: center;
+            transition: .15s
+        }
+
+        .role:hover {
+            border-color: var(--ink)
+        }
+
+        .role input {
+            position: absolute;
+            opacity: 0;
+            inset: 0;
+            cursor: pointer
+        }
+
+        .role:has(input:checked) {
+            background: var(--or);
+            border-color: var(--or);
+            color: var(--on-or);
+            transform: scale(1.02)
+        }
+
+        .role:has(input:focus-visible) {
+            outline: 3px solid var(--or);
+            outline-offset: 3px
+        }
+
+        .role .e {
+            font-size: 30px;
+            display: block
+        }
+
+        .role b {
+            display: block;
+            font-size: 18px;
+            margin: 2px 0
+        }
+
+        .role span.d {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            opacity: .8
+        }
+
+        .pw {
+            position: relative
+        }
+
+        .pw .toggle {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: 0;
+            color: var(--or-d);
+            font: 700 14px 'Plus Jakarta Sans', sans-serif;
+            padding: 8px 12px;
+            border-radius: 99px;
+            cursor: pointer
+        }
+
+        .pw .toggle:hover {
+            background: var(--peach)
+        }
+
+        .pw .input {
+            padding-right: 84px
+        }
+
+        .terms {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin: 6px 0 22px;
+            font-size: 14px;
+            font-weight: 500
+        }
+
+        .terms input {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: var(--or);
+            flex: none
+        }
+
+        .terms label {
+            margin: 0;
+            font-weight: 500
+        }
+
+        .terms a,
+        .foot a {
+            color: var(--or-d);
+            font-weight: 800
+        }
+
+        .terms a:hover,
+        .foot a:hover,
+        .back:hover {
+            text-decoration: underline
+        }
+
+        .btn {
+            width: 100%;
+            font-size: 17px;
+            padding: 16px
+        }
+
+        #errorBox {
+            margin-bottom: 20px
+        }
+
+        .foot {
+            text-align: center;
+            margin-top: 24px;
+            color: var(--mute)
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--mute);
+            font-size: 14px;
+            font-weight: 700
+        }
+
+        .side {
+            position: sticky;
+            top: 16px;
+            height: calc(100vh - 32px);
+            background: var(--or);
+            color: var(--on-or);
+            margin: 16px 16px 16px 0;
+            border-radius: 40px;
+            padding: 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between
+        }
+
+        .side h2 {
+            font-size: clamp(40px, 4.4vw, 64px);
+            letter-spacing: -.045em;
+            line-height: 1
+        }
+
+        .side p {
+            margin-top: 16px;
+            max-width: 24em;
+            font-size: 18px;
+            opacity: .8
+        }
+
+        .cards {
+            display: grid;
+            gap: 12px
+        }
+
+        .mini {
+            background: var(--surface);
+            color: var(--ink);
+            border-radius: 22px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 700;
+            box-shadow: 0 14px 30px rgba(26, 10, 0, .18)
+        }
+
+        .mini:nth-child(1) {
+            transform: rotate(-2deg)
+        }
+
+        .mini:nth-child(2) {
+            transform: rotate(1.5deg) translateX(24px)
+        }
+
+        .mini:nth-child(3) {
+            transform: rotate(-1deg)
+        }
+
+        .mini span {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--peach);
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            flex: none
+        }
+
+        .mini small {
+            display: block;
+            color: var(--mute);
+            font-weight: 500
+        }
+
+        @media(max-width:960px) {
+            .shell {
+                grid-template-columns: 1fr
+            }
+
+            .side {
+                display: none
+            }
+        }
+    </style>
+    
+</head>
+
+<body>
+    <div class="shell">
+        <main class="main">
+            <div class="box">
+                <a href="index.html" class="logo" aria-label="Unitrade home"><b>
+                        <img src="./images/app_logo.png" alt="">
+                    </b>unitrade <span style="color: var(--or);">inc.</span></a>
+                <!-- <a href="index.html" class="logo"><b>⇄</b>unitrade</a> -->
+                <h1>Join Unitrade</h1>
+                <p class="sub mute">Create your account and choose your role. You can switch between buying and selling
+                    any time.</p>
+                <div id="errorBox" class="error" role="alert"></div>
+
+                <form id="signupForm" novalidate>
+                    <div class="roles" role="radiogroup" aria-label="Choose your role">
+                        <label class="role"><input type="radio" name="userRole" value="buyer" checked><span
+                                class="e">🛒</span><b>Buyer</b><span class="d">Browse and buy from other
+                                students</span></label>
+                        <label class="role"><input type="radio" name="userRole" value="seller"><span
+                                class="e">🏪</span><b>Seller</b><span class="d">Sell your items to other
+                                students</span></label>
+                    </div>
+
+                    <div class="grid2">
+                        <div class="field"><label for="fullName">Full name</label><input class="input" id="fullName"
+                                name="fullName" required autocomplete="name" placeholder="As per your school ID"></div>
+                        <div class="field"><label for="studentId">Student ID number</label><input class="input"
+                                id="studentId" name="studentId" required placeholder="Your student ID"></div>
+                    </div>
+
+                    <div class="field"><label for="university">University</label>
+                        <select class="input" id="university" name="university" required>
+                            <option value="">Loading universities...</option>
+                        </select>
+                    </div>
+
+                    <div class="field"><label for="email">University email</label>
+                        <input class="input" type="email" id="email" name="email" required autocomplete="email"
+                            placeholder="your.email@university.edu">
+                        <small>Must be a valid university email address.</small>
+                    </div>
+
+                    <div class="grid2">
+                        <div class="field"><label for="phone">Phone number</label><input class="input" type="tel"
+                                id="phone" name="phone" required autocomplete="tel" placeholder="Your phone number">
+                        </div>
+                        <div class="field"><label for="hostel">Hostel</label><input class="input" id="hostel"
+                                name="hostel" required placeholder="Your hostel name"></div>
+                    </div>
+
+                    <div class="grid2">
+                        <div class="field"><label for="password">Password</label>
+                            <div class="pw"><input class="input" type="password" id="password" name="password" required
+                                    autocomplete="new-password" placeholder="Create a strong password"><button
+                                    type="button" class="toggle" id="togglePw" aria-label="Show passwords">Show</button>
+                            </div>
+                            <small>At least 6 characters.</small>
+                        </div>
+                        <div class="field"><label for="confirmPassword">Confirm password</label>
+                            <input class="input" type="password" id="confirmPassword" name="confirmPassword" required
+                                autocomplete="new-password" placeholder="Confirm password">
+                        </div>
+                    </div>
+
+                    <div class="terms">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">I agree to the <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy
+                                Policy</a></label>
+                    </div>
+
+                    <button type="submit" class="btn btn-or" id="submitBtn">Create buyer account</button>
+                </form>
+
+                <div class="foot">
+                    <p>Already have an account? <a href="buyer-login.html">Login as buyer</a> · <a
+                            href="seller-login.html">Login as seller</a></p>
+                </div>
+                <a href="index.html" class="back">&larr; Back to home</a>
+            </div>
+        </main>
+
+        <aside class="side" aria-hidden="true">
+            <div>
+                <h2>Your campus marketplace starts here.</h2>
+                <p>Join verified students buying and selling on your campus.</p>
+            </div>
+            <div class="cards">
+                <div class="mini"><span>🎓</span>
+                    <div>Verified students<small>University email required</small></div>
+                </div>
+                <div class="mini"><span>📍</span>
+                    <div>Meet on campus<small>Easy, familiar spots</small></div>
+                </div>
+                <div class="mini"><span>💬</span>
+                    <div>Chat first<small>Agree before you meet</small></div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script type="module">
+        import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, createUserWithEmailAndPassword, sendEmailVerification, onAuthStateChanged, updateProfile } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import { getFirestore, collection, addDoc, serverTimestamp, query, where, getDocs } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBzyKtEKbUMt66t9Sfk_onbOcJNic_t5oc",
+            authDomain: "unitrade-d74e9.firebaseapp.com",
+            projectId: "unitrade-d74e9",
+            storageBucket: "unitrade-d74e9.firebasestorage.app",
+            messagingSenderId: "619229942843",
+            appId: "1:619229942843:web:8eced8b46057a24b04f81e",
+            measurementId: "G-6DPM2BCY97"
+        };
+        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+        const auth = getAuth(app), db = getFirestore(app);
+        window.db = db; // the university service reads this
+
+        const $ = id => document.getElementById(id);
+        const showError = msg => { $('errorBox').textContent = msg; $('errorBox').classList.add('show'); $('errorBox').scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+
+        // Already signed in and verified? Go straight in.
+        onAuthStateChanged(auth, user => { if (user && user.emailVerified) location.href = 'buyer-dashboard.html'; });
+
+        // ---------- Role cards ----------
+        const role = () => document.querySelector('input[name="userRole"]:checked').value;
+        const updateButton = () => { if (!$('submitBtn').disabled) $('submitBtn').textContent = `Create ${role()} account`; };
+        document.querySelectorAll('input[name="userRole"]').forEach(r => r.onchange = updateButton);
+
+        $('togglePw').onclick = () => {
+            const show = $('password').type === 'password';
+            $('password').type = $('confirmPassword').type = show ? 'text' : 'password';
+            $('togglePw').textContent = show ? 'Hide' : 'Show';
+        };
+
+        // ---------- Universities (from your service, with a built-in fallback) ----------
+        const UNIVERSITIES = {
+            'university-of-ghana': 'University of Ghana',
+            'knust': 'Kwame Nkrumah University of Science and Technology',
+            'university-of-cape-coast': 'University of Cape Coast',
+            'university-of-education': 'University of Education, Winneba',
+            'ashesi-university': 'Ashesi University',
+            'central-university': 'Central University',
+            'presbyterian-university': 'Presbyterian University',
+            'valley-view-university': 'Valley View University',
+            'methodist-university': 'Methodist University',
+            'other': 'Other University'
+        };
+        const DOMAINS = {
+            'university-of-ghana': 'ug.edu.gh', 'knust': 'knust.edu.gh', 'university-of-cape-coast': 'ucc.edu.gh',
+            'university-of-education': 'uew.edu.gh', 'ashesi-university': 'ashesi.edu.gh', 'central-university': 'central.edu.gh',
+            'presbyterian-university': 'presbyuniversity.edu.gh', 'valley-view-university': 'vvu.edu.gh', 'methodist-university': 'methodistuniversity.edu.gh'
+        };
+
+        async function loadUniversities() {
+            try {
+                if (window.universityService) await window.universityService.populateSelect('university', 'Select your university');
+            } catch (error) { console.error('Error loading universities:', error); }
+            const sel = $('university');
+            if (sel.options.length <= 1) {
+                sel.innerHTML = '<option value="">Select your university</option>' +
+                    Object.entries(UNIVERSITIES).map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
+            }
+        }
+        loadUniversities();
+
+        $('university').addEventListener('change', async function () {
+            if (window.universityService) {
+                try { return await window.universityService.updateEmailPlaceholder(this.value, 'email'); } catch (e) { /* use the fallback */ }
+            }
+            $('email').placeholder = DOMAINS[this.value] ? `your.email@${DOMAINS[this.value]}` : 'your.email@university.edu';
+        });
+
+        // ---------- Submit ----------
+        const errors = {
+            'auth/email-already-in-use': 'An account with this email already exists.',
+            'auth/weak-password': 'Password should be at least 6 characters.',
+            'auth/invalid-email': 'Invalid email address.',
+            'auth/operation-not-allowed': 'Email/password accounts are not enabled. Please contact support.',
+            'auth/network-request-failed': 'Network error. Please check your internet connection.',
+            'auth/too-many-requests': 'Too many requests. Please try again later.',
+            'auth/user-disabled': 'This account has been disabled.'
+        };
+
+        $('signupForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            $('errorBox').classList.remove('show');
+
+            const v = id => $(id).value.trim();
+            const fullName = v('fullName'), studentId = v('studentId'), university = $('university').value, email = v('email'),
+                phone = v('phone'), hostel = v('hostel'), password = $('password').value, confirmPassword = $('confirmPassword').value,
+                userRole = role();
+
+            if (!fullName || !studentId || !university || !email || !phone || !hostel || !password) return showError('Please fill in all fields.');
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Please enter a valid email address.');
+            if (password.length < 6) return showError('Password should be at least 6 characters.');
+            if (password !== confirmPassword) return showError('Passwords do not match!');
+            if (!$('terms').checked) return showError('Please accept the Terms & Conditions and Privacy Policy.');
+
+            const btn = $('submitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spin"></span>Checking email...';
+            const reset = () => { btn.disabled = false; updateButton(); };
+
+            try {
+                // Is this email already registered (any role)?
+                const existing = await getDocs(query(collection(db, 'users'), where('email', '==', email)));
+                if (!existing.empty) { showError('This email is already registered. Please use a different email or try logging in.'); return reset(); }
+
+                btn.innerHTML = '<span class="spin"></span>Creating account...';
+                const { user } = await createUserWithEmailAndPassword(auth, email, password);
+                await sendEmailVerification(user);
+
+                await addDoc(collection(db, 'users'), {
+                    uid: user.uid,
+                    fullName, studentId,
+                    schoolID: studentId,   // lets the seller login find this account by School ID
+                    university, email, phone, hostel,
+                    userType: userRole,
+                    emailVerified: false,
+                    createdAt: serverTimestamp(),
+                    updatedAt: serverTimestamp()
+                });
+                await updateProfile(user, { displayName: fullName });
+
+                location.href = 'email-verification.html';
+            } catch (error) {
+                console.error('Signup error:', error.code, error.message);
+                showError(errors[error.code] || `Account creation failed: ${error.message}`);
+                reset();
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Buyer Login - Unitrade Inc.</title>
+    <link rel="icon" type="image/png" href="./images/app_logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .shell {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr
+        }
+
+        .main {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 32px 24px
+        }
+
+        .box {
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto
+        }
+
+        .box .logo {
+            margin-bottom: 40px
+        }
+
+        h1 {
+            font-size: clamp(36px, 6vw, 52px)
+        }
+
+        .sub {
+            margin: 12px 0 28px
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px
+        }
+
+        .field {
+            position: relative;
+            margin-bottom: 20px
+        }
+
+        .field .toggle {
+            position: absolute;
+            right: 8px;
+            top: 38px;
+            background: none;
+            border: 0;
+            color: var(--or-d);
+            font: 700 14px 'Plus Jakarta Sans', sans-serif;
+            padding: 8px 12px;
+            border-radius: 99px;
+            cursor: pointer
+        }
+
+        .field .toggle:hover {
+            background: var(--peach)
+        }
+
+        #password {
+            padding-right: 84px
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--or-d)
+        }
+
+        .row a:hover,
+        .foot a:hover {
+            text-decoration: underline
+        }
+
+        .btn {
+            width: 100%;
+            font-size: 17px;
+            padding: 16px
+        }
+
+        #errorBox {
+            margin-bottom: 20px
+        }
+
+        .foot {
+            text-align: center;
+            margin-top: 24px;
+            color: var(--mute)
+        }
+
+        .foot a {
+            color: var(--or-d);
+            font-weight: 800
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--mute);
+            font-size: 14px;
+            font-weight: 700
+        }
+
+        .side {
+            background: var(--or);
+            color: var(--on-or);
+            margin: 16px 16px 16px 0;
+            border-radius: 40px;
+            padding: 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between
+        }
+
+        .side h2 {
+            font-size: clamp(40px, 4.6vw, 68px);
+            letter-spacing: -.045em;
+            line-height: 1
+        }
+
+        .side p {
+            margin-top: 16px;
+            max-width: 24em;
+            font-size: 18px;
+            opacity: .8
+        }
+
+        .cards {
+            display: grid;
+            gap: 12px;
+            margin-top: 40px
+        }
+
+        .mini {
+            background: var(--surface);
+            color: var(--ink);
+            border-radius: 22px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 700;
+            box-shadow: 0 14px 30px rgba(26, 10, 0, .18)
+        }
+
+        .mini:nth-child(1) {
+            transform: rotate(-2deg)
+        }
+
+        .mini:nth-child(2) {
+            transform: rotate(1.5deg) translateX(24px)
+        }
+
+        .mini:nth-child(3) {
+            transform: rotate(-1deg)
+        }
+
+        .mini span {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--peach);
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            flex: none
+        }
+
+        .mini small {
+            display: block;
+            color: var(--mute);
+            font-weight: 500
+        }
+
+        @media(max-width:900px) {
+            .shell {
+                grid-template-columns: 1fr
+            }
+
+            .side {
+                display: none
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="shell">
+        <main class="main">
+            <div class="box">
+                <div class="logo" aria-label="Unitrade home">
+                    <b><img src="./images/app_logo.png" alt="">
+                    </b>unitrade <span style="color: var(--or);">inc.</span>
+                </div>
+                <h1>Buyer login</h1>
+                <p class="sub mute">Welcome back. Sign in to find your next deal on campus.</p>
+                <div id="errorBox" class="error" role="alert"></div>
+
+                <form id="loginForm" novalidate>
+                    <div class="field">
+                        <label for="email">University email</label>
+                        <input class="input" type="email" id="email" name="email" required autocomplete="email"
+                            placeholder="your.email@university.edu">
+                    </div>
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input class="input" type="password" id="password" name="password" required
+                            autocomplete="current-password" placeholder="Enter your password">
+                        <button type="button" class="toggle" id="togglePw" aria-label="Show password">Show</button>
+                    </div>
+                    <div class="row"><a href="seller-login.html">Login as seller</a><a
+                            href="forgot-password.html">Forgot password?</a></div>
+                    <button type="submit" class="btn btn-or">Login</button>
+                </form>
+
+                <div class="foot">
+                    <p>Don't have an account? <a href="signup.html">Sign up as a buyer</a></p>
+                    <p style="font-size:14px;margin-top:4px">Your account works for both buyer and seller login.</p>
+                </div>
+                <a href="index.html" class="back">&larr; Back to home</a>
+            </div>
+        </main>
+
+        <aside class="side" aria-hidden="true">
+            <div>
+                <h2>Good finds are a short walk away.</h2>
+                <p>Books, tech and dorm gear from verified students on your campus.</p>
+            </div>
+            <div class="cards">
+                <div class="mini"><span>📘</span>
+                    <div>Textbooks<small>From fellow students</small></div>
+                </div>
+                <div class="mini"><span>💻</span>
+                    <div>Laptops and tech<small>Meet at the library gate</small></div>
+                </div>
+                <div class="mini"><span>🛏️</span>
+                    <div>Hostel essentials<small>Fair student prices</small></div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="js/firebase-config-public.js"></script>
+    <script src="js/firebase-init.js"></script>
+    <script type="module">
+        import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+
+        const firebaseConfig = window.FIREBASE_CONFIG || {
+            apiKey: "AIzaSyBzyKtEKbUMt66t9Sfk_onbOcJNic_t5oc",
+            authDomain: "unitrade-d74e9.firebaseapp.com",
+            projectId: "unitrade-d74e9",
+            storageBucket: "unitrade-d74e9.appspot.com",
+            messagingSenderId: "619229942843",
+            appId: "1:619229942843:web:8eced8b46057a24b04f81e",
+            measurementId: "G-6DPM2BCY97"
+        };
+
+        let auth;
+        try {
+            auth = window.initializeFirebase
+                ? (await window.initializeFirebase(firebaseConfig)).auth
+                : getAuth(getApps().length ? getApp() : initializeApp(firebaseConfig));
+        } catch (error) {
+            console.error('Firebase initialization failed:', error);
+            alert('Failed to initialize Firebase. Please refresh the page.');
+        }
+
+        const $ = id => document.getElementById(id);
+        const showError = msg => { $('errorBox').textContent = msg; $('errorBox').classList.add('show'); };
+
+        $('togglePw').onclick = () => {
+            const show = $('password').type === 'password';
+            $('password').type = show ? 'text' : 'password';
+            $('togglePw').textContent = show ? 'Hide' : 'Show';
+            $('togglePw').setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        };
+
+        // Unverified emails go to verification first, everyone else to the buyer dashboard
+        function redirectUser(user) {
+            if (!user.emailVerified) {
+                alert('Please verify your email before accessing the dashboard. Check your inbox for the verification link.');
+                location.href = 'email-verification.html';
+            } else {
+                location.href = 'buyer-dashboard.html';
+            }
+        }
+
+        onAuthStateChanged(auth, user => { if (user) redirectUser(user); });
+
+        const errors = {
+            'auth/user-not-found': 'No account found with this email address.',
+            'auth/wrong-password': 'Incorrect email or password.',
+            'auth/invalid-credential': 'Incorrect email or password.',
+            'auth/invalid-email': 'Invalid email address.',
+            'auth/too-many-requests': 'Too many failed attempts. Please try again later.'
+        };
+
+        $('loginForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            $('errorBox').classList.remove('show');
+            const email = $('email').value, password = $('password').value;
+            if (!email || !password) return showError('Please fill in all fields.');
+
+            const button = e.target.querySelector('button[type="submit"]');
+            button.innerHTML = '<span class="spin"></span>Logging in...';
+            button.disabled = true;
+            try {
+                const { user } = await signInWithEmailAndPassword(auth, email, password);
+                redirectUser(user);
+            } catch (error) {
+                console.error('Login error:', error);
+                showError(errors[error.code] || 'Login failed. Please try again.');
+                button.textContent = 'Login';
+                button.disabled = false;
+            }
+        });
+    </script>
+    
+
+</body>
+
+</html>

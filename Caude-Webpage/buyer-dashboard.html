@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Buyer Dashboard - Unitrade Inc.</title>
+    <link rel="icon" type="image/png" href="./images/app_logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero {
+            padding: 44px 0 26px
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 5.4vw, 60px)
+        }
+
+        .hero p {
+            margin-top: 10px
+        }
+
+        .search {
+            display: flex;
+            gap: 10px;
+            margin-top: 24px;
+            max-width: 640px
+        }
+
+        .search .input {
+            border-radius: 99px;
+            padding: 14px 22px;
+            border-color: var(--ink)
+        }
+
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px 24px;
+            margin: 22px 0 10px
+        }
+
+        .seg {
+            display: inline-flex;
+            background: var(--surface);
+            border: 2px solid var(--line);
+            border-radius: 99px;
+            padding: 4px
+        }
+
+        .seg .chip {
+            border: 0;
+            background: none
+        }
+
+        .seg .chip.on {
+            background: var(--or);
+            color: var(--on-or)
+        }
+
+        .chips {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 4px 0 10px;
+            scrollbar-width: none
+        }
+
+        .count {
+            margin: 14px 0 18px;
+            color: var(--mute);
+            font-weight: 700;
+            font-size: 14px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            padding-bottom: 70px
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            padding: 10px;
+            transition: transform .2s, box-shadow .2s
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow)
+        }
+
+        .pic {
+            height: 180px;
+            border-radius: 20px;
+            background: var(--peach);
+            display: grid;
+            place-items: center;
+            font-size: 56px;
+            overflow: hidden
+        }
+
+        .pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .body {
+            padding: 14px 12px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1
+        }
+
+        .tag {
+            align-self: flex-start;
+            background: var(--peach);
+            color: var(--or-d);
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 99px
+        }
+
+        .card h3 {
+            font-size: 19px;
+            letter-spacing: -.02em;
+            line-height: 1.2
+        }
+
+        .desc {
+            color: var(--mute);
+            font-size: 14px;
+            display: -webkit-box;
+            /* -webkit-line-clamp: 2; */
+            -webkit-box-orient: vertical;
+            overflow: hidden
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 8px;
+            color: var(--mute);
+            font-size: 14px
+        }
+
+        .meta b {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -.03em;
+            color: var(--ink)
+        }
+
+        .state {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 60px 0;
+            color: var(--mute)
+        }
+
+        .state h3 {
+            color: var(--ink);
+            font-size: 24px;
+            margin: 8px 0
+        }
+
+        .state .big {
+            font-size: 54px
+        }
+
+        .state .spin {
+            width: 38px;
+            height: 38px;
+            color: var(--or)
+        }
+
+        .who {
+            color: var(--mute) !important;
+            cursor: default !important
+        }
+    </style>
+</head>
+
+<body>
+    <header class="top">
+        <div class="wrap">
+            <div class="nav">
+                <a href="buyer-dashboard.html" class="logo" aria-label="Dashboard | Buyer"><b>
+                        <img src="./images/app_logo.png" alt="">
+                    </b>unitrade <span style="color: var(--or);">inc.</span></a>
+                <nav class="links" id="links">
+                    <a href="buyer-dashboard.html" class="on">Dashboard</a>
+                    <a href="buyer-orders.html">My orders</a>
+                    <a href="seller-dashboard.html">Sell</a>
+                    <div class="menu d-only">
+                        <button id="profileBtn" aria-haspopup="true" aria-expanded="false"><span
+                                class="name">Loading...</span> &#9662;</button>
+                        <div class="drop" id="drop">
+                            <a href="profile-settings.html">Settings</a>
+                            <button class="logout">Logout</button>
+                        </div>
+                    </div>
+                    <a href="profile-settings.html" class="m-only">Settings</a>
+                    <span class="who m-only name" style="padding:9px 15px">Loading...</span>
+                    <button class="logout m-only" style="color:var(--err)">Logout</button>
+                </nav>
+                <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="hero">
+            <h1>Hi <span class="name">there</span>, what are you after today?</h1>
+            <p class="mute">Fresh listings from students around you.</p>
+            <form class="search" id="searchForm" role="search">
+                <input class="input" type="search" id="searchInput" placeholder="Search products..."
+                    aria-label="Search products">
+                <button class="btn btn-or" type="submit">Search</button>
+            </form>
+        </section>
+
+        <div class="tools">
+            <div class="seg" role="group" aria-label="Filter by university">
+                <button class="chip on" data-scope="my">My university</button>
+                <button class="chip" data-scope="all">All universities</button>
+            </div>
+        </div>
+        <div class="chips" id="cats" role="group" aria-label="Categories"></div>
+
+        <h2 style="font-size:28px;margin-top:10px">Featured items</h2>
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="grid" id="productsContainer">
+            <div class="state"><span class="spin"></span>
+                <p style="margin-top:14px">Loading products...</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/firebase-config-public.js"></script>
+    <script src="js/firebase-init.js"></script>
+    <script type="module">
+        const FB = 'https://www.gstatic.com/firebasejs/10.7.1/';
+        const CATEGORIES = ['All', 'Food & Beverages', 'Clothing', 'Accessories', 'Gadgets & Electronics', 'Personal Care & Beauty', 'Books & Stationery'];
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        let auth, db, allProducts = [], userUniversity = '', scope = 'my', category = 'All';
+
+        // ---------- Navigation ----------
+        const links = $('links'), drop = $('drop'), profileBtn = $('profileBtn');
+        $('burger').onclick = () => {
+            const open = links.classList.toggle('open');
+            $('burger').setAttribute('aria-expanded', open);
+        };
+        profileBtn.onclick = () => {
+            const open = drop.classList.toggle('open');
+            profileBtn.setAttribute('aria-expanded', open);
+        };
+        document.addEventListener('click', e => {
+            if (!e.target.closest('.menu')) drop.classList.remove('open');
+        });
+        document.querySelectorAll('.logout').forEach(b => b.onclick = () => {
+            (auth ? auth.signOut() : Promise.resolve()).finally(() => location.href = 'index.html');
+        });
+
+        // ---------- Categories, university scope, search ----------
+        $('cats').innerHTML = CATEGORIES.map(c => `<button class="chip${c === 'All' ? ' on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+        $('cats').onclick = e => {
+            const chip = e.target.closest('.chip'); if (!chip) return;
+            category = chip.dataset.cat;
+            document.querySelectorAll('#cats .chip').forEach(c => c.classList.toggle('on', c === chip));
+            applyFilters();
+        };
+        document.querySelector('.seg').onclick = e => {
+            const btn = e.target.closest('.chip'); if (!btn) return;
+            scope = btn.dataset.scope;
+            document.querySelectorAll('.seg .chip').forEach(c => c.classList.toggle('on', c === btn));
+            applyFilters();
+        };
+        $('searchForm').onsubmit = e => { e.preventDefault(); applyFilters(); };
+        $('searchInput').oninput = applyFilters;
+
+        // ---------- Rendering ----------
+        function showState(icon, title, text) {
+            $('count').textContent = '';
+            $('productsContainer').innerHTML = `<div class="state"><div class="big">${icon}</div><h3>${esc(title)}</h3><p>${esc(text)}</p></div>`;
+        }
+
+        function displayProducts(products) {
+            $('count').textContent = `Showing ${products.length} item${products.length === 1 ? '' : 's'}`;
+            if (!products.length) return showState('📦', 'No products found', 'Check back later for new listings!');
+
+            $('productsContainer').innerHTML = products.map(p => {
+                const img = (p.imageUrls && p.imageUrls[0]) || p.imageUrl;
+                return `<a class="card" href="product-details.html?id=${encodeURIComponent(p.id)}">
+        <div class="pic">${img ? `<img src="${esc(img)}" alt="${esc(p.title || 'Product')}" loading="lazy">` : '🛍️'}</div>
+        <div class="body">
+          <span class="tag">${esc(p.category || 'Uncategorized')}</span>
+          <h3>${esc(p.title || 'Untitled Item')}</h3>
+          <p class="desc">${esc(p.description || 'No description available')}</p>
+          <div class="meta"><b>GHS ${esc(p.price || 0)}</b><span>${esc(p.paymentMethod || 'Momo')}</span></div>
+        </div></a>`;
+            }).join('');
+        }
+
+        // A broken image falls back to the placeholder
+        $('productsContainer').addEventListener('error', e => {
+            if (e.target.tagName === 'IMG') e.target.replaceWith('🛍️');
+        }, true);
+
+        function applyFilters() {
+            const term = $('searchInput').value.trim().toLowerCase();
+            displayProducts(allProducts.filter(p =>
+                (scope !== 'my' || !userUniversity || p.university === userUniversity) &&
+                (category === 'All' || p.category === category) &&
+                (!term || [p.title, p.description, p.category].some(f => (f || '').toLowerCase().includes(term)))
+            ));
+        }
+
+        // ---------- Firebase ----------
+        async function loadProducts() {
+            try {
+                const { collection, getDocs } = await import(FB + 'firebase-firestore.js');
+                const snapshot = await getDocs(collection(db, 'items'));
+                const time = p => p.createdAt?.toDate ? p.createdAt.toDate() : new Date(p.createdAt || 0);
+                allProducts = snapshot.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => time(b) - time(a)); // newest first
+                applyFilters();
+            } catch (error) {
+                console.error('Error loading products:', error);
+                showState('⚠️', 'Error', 'Failed to load products: ' + error.message);
+            }
+        }
+
+        async function start(user) {
+            try {
+                const { collection, query, where, getDocs } = await import(FB + 'firebase-firestore.js');
+                const snap = await getDocs(query(collection(db, 'users'), where('email', '==', user.email)));
+                if (snap.empty) return location.href = 'buyer-login.html'; // not in the database
+
+                const data = snap.docs[0].data();
+                const name = user.displayName || data.fullName || 'Buyer';
+                // Full name in the navigation, first name in the greeting
+                document.querySelectorAll('.name').forEach(el => el.textContent = el.closest('.nav') ? name : name.split(' ')[0]);
+                userUniversity = data.university || data.sellerUniversity || '';
+                await loadProducts();
+            } catch (error) {
+                console.error('Error checking user type:', error);
+                location.href = 'buyer-login.html';
+            }
+        }
+
+        (async function init() {
+            try {
+                const config = window.FIREBASE_CONFIG || {
+                    apiKey: "AIzaSyBzyKtEKbUMt66t9Sfk_onbOcJNic_t5oc",
+                    authDomain: "unitrade-d74e9.firebaseapp.com",
+                    projectId: "unitrade-d74e9",
+                    storageBucket: "unitrade-d74e9.appspot.com",
+                    messagingSenderId: "619229942843",
+                    appId: "1:619229942843:web:8eced8b46057a24b04f81e",
+                    measurementId: "G-6DPM2BCY97"
+                };
+                if (window.initializeFirebase) {
+                    ({ auth, db } = await window.initializeFirebase(config));
+                } else {
+                    const { initializeApp, getApps, getApp } = await import(FB + 'firebase-app.js');
+                    const { getAuth } = await import(FB + 'firebase-auth.js');
+                    const { getFirestore } = await import(FB + 'firebase-firestore.js');
+                    const app = getApps().length ? getApp() : initializeApp(config);
+                    auth = getAuth(app); db = getFirestore(app);
+                }
+                auth.onAuthStateChanged(user => user ? start(user) : location.href = 'buyer-login.html');
+            } catch (error) {
+                console.error('Initialization failed:', error);
+                showState('⚠️', 'Error', 'Failed to initialize app: ' + error.message);
+            }
+        })();
+    </script>
+
+</body>
+
+</html>

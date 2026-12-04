@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,360 +10,239 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <script src="js/firebase-config-public.js"></script>
     <script src="js/firebase-init.js"></script>
-    <style>
-        /* Ensure dropdown menus work properly */
-        .group:hover .group-hover\:block {
-            display: block;
-        }
-        
-        /* Tablet menu styling */
-        #tabletMenu {
-            transition: all 0.2s ease;
-        }
-        
-        /* Responsive navigation adjustments */
-        @media (max-width: 1024px) {
-            .hidden.lg\:flex {
-                display: none !important;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .hidden.md\:flex {
-                display: none !important;
-            }
-        }
-        
-        /* Compact navigation styling */
-        .nav-item {
-            transition: all 0.2s ease;
-        }
-        
-        .nav-item:hover {
-            background-color: rgba(13, 148, 136, 0.1);
-        }
-        
-        /* University filter styling */
-        .university-filter {
-            background-color: #f3f4f6;
-            color: #6b7280;
-            border: 1px solid #e5e7eb;
-        }
-        
-        .university-filter:hover {
-            background-color: #e5e7eb;
-            color: #374151;
-        }
-        
-        .university-filter.active {
-            background-color: #0d9488;
-            color: white;
-            border-color: #0d9488;
-        }
-        
-        .university-filter.active:hover {
-            background-color: #0f766e;
-        }
-    </style>
+        <link rel="stylesheet" href="style.css">
+
+
 </head>
-<body class="gradient-bg min-h-screen">
-    <!-- Navigation -->
-    <nav class="bg-white/80 backdrop-blur-md shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex items-center">
-                    <img src="./images/app_logo.png" alt="Unitrade" class="h-10 w-10 mr-3">
-                    <span class="text-2xl font-bold text-teal-800">Unitrade</span>
-                </div>
-                
-                <!-- Desktop Navigation -->
-                <div class="hidden lg:flex items-center space-x-2">
-                    <a href="buyer-dashboard.html" class="text-gray-700 hover:text-teal-600 px-2 py-2 rounded-md text-xs font-medium">
-                        <i class="fas fa-home mr-1"></i>Dashboard
-                    </a>
-                    <a href="buyer-orders.html" class="text-gray-700 hover:text-teal-600 px-2 py-2 rounded-md text-xs font-medium">
-                        <i class="fas fa-shopping-bag mr-1"></i>Orders
-                    </a>
-                    <a href="seller-dashboard.html" class="text-gray-700 hover:text-teal-600 px-2 py-2 rounded-md text-xs font-medium">
-                        <i class="fas fa-store mr-1"></i>Sell
-                    </a>
-                    <div class="relative group">
-                        <button class="text-gray-700 hover:text-teal-600 px-2 py-2 rounded-md text-xs font-medium flex items-center">
-                            <i class="fas fa-user mr-1"></i>Profile
-                            <i class="fas fa-chevron-down ml-1 text-xs"></i>
-                        </button>
-                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 hidden group-hover:block">
-                            <a href="profile-settings.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                                <i class="fas fa-cog mr-2"></i>Settings
-                            </a>
-                            <button onclick="logout()" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                                <i class="fas fa-sign-out-alt mr-2"></i>Logout
-                            </button>
-                        </div>
-                    </div>
-                    <span id="userName" class="text-gray-600 px-2 py-2 text-xs font-medium">Loading...</span>
-                </div>
 
-                <!-- Medium screen navigation (tablet) -->
-                <div class="hidden md:flex lg:hidden items-center space-x-1">
-                    <a href="buyer-dashboard.html" class="text-gray-700 hover:text-teal-600 px-1 py-2 rounded-md text-xs font-medium">
-                        <i class="fas fa-home"></i>
-                    </a>
-                    <a href="buyer-orders.html" class="text-gray-700 hover:text-teal-600 px-1 py-2 rounded-md text-xs font-medium">
-                        <i class="fas fa-shopping-bag"></i>
-                    </a>
-                    <a href="seller-dashboard.html" class="text-gray-700 hover:text-teal-600 px-1 py-2 rounded-md text-xs font-medium">
-                        <i class="fas fa-store"></i>
-                    </a>
-                    <div class="relative">
-                        <button onclick="toggleTabletMenu()" class="text-gray-700 hover:text-teal-600 px-1 py-2 rounded-md text-xs font-medium">
-                            <i class="fas fa-ellipsis-v"></i>
-                        </button>
-                        <div id="tabletMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 hidden">
-                            <a href="profile-settings.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                                <i class="fas fa-cog mr-2"></i>Settings
-                            </a>
-                            <button onclick="logout()" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                                <i class="fas fa-sign-out-alt mr-2"></i>Logout
-                            </button>
-                        </div>
-                    </div>
-                </div>
+<style>
+    /* Ensure dropdown menus work properly */
+    .group:hover .group-hover\:block {
+        display: block;
+    }
 
-                <!-- Mobile menu button -->
-                <div class="md:hidden">
-                    <button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-teal-600 p-2 rounded-md transition-colors duration-200 hover:bg-gray-100">
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
+    /* Tablet menu styling */
+    #tabletMenu {
+        transition: all 0.2s ease;
+    }
 
-            <!-- Mobile Navigation Menu -->
-            <div id="mobileMenu" class="md:hidden hidden transition-all duration-300 ease-in-out">
-                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white/95 backdrop-blur-md rounded-lg mt-2 shadow-xl border border-gray-200">
-                    <!-- Main Navigation Items (2 most important) -->
-                    <a href="buyer-dashboard.html" class="text-gray-700 hover:text-teal-600 block px-3 py-2 rounded-md text-sm font-medium">
-                        <i class="fas fa-home mr-2"></i>Dashboard
-                    </a>
-                    <a href="buyer-orders.html" class="text-gray-700 hover:text-teal-600 block px-3 py-2 rounded-md text-sm font-medium">
-                        <i class="fas fa-shopping-bag mr-2"></i>My Orders
-                    </a>
-                    
-                    <!-- Menu Tab for Additional Items -->
-                    <div class="relative">
-                        <button onclick="toggleMobileSubMenu()" class="text-gray-700 hover:text-teal-600 block w-full text-left px-3 py-2 rounded-md text-sm font-medium flex items-center justify-between">
-                            <span><i class="fas fa-ellipsis-h mr-2"></i>More</span>
-                            <i class="fas fa-chevron-down text-xs"></i>
-                        </button>
-                        <div id="mobileSubMenu" class="hidden ml-4 mt-1 space-y-1">
-                            <a href="seller-dashboard.html" class="text-gray-600 hover:text-teal-600 block px-3 py-2 rounded-md text-sm font-medium">
-                                <i class="fas fa-store mr-2"></i>Sell
-                            </a>
-                            <a href="profile-settings.html" class="text-gray-600 hover:text-teal-600 block px-3 py-2 rounded-md text-sm font-medium">
-                                <i class="fas fa-cog mr-2"></i>Settings
-                            </a>
+    /* Responsive navigation adjustments */
+    @media (max-width: 1024px) {
+        .hidden.lg\:flex {
+            display: none !important;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hidden.md\:flex {
+            display: none !important;
+        }
+    }
+
+    /* Compact navigation styling */
+    .nav-item {
+        transition: all 0.2s ease;
+    }
+
+    .nav-item:hover {
+        background-color: rgba(13, 148, 136, 0.1);
+    }
+
+    /* University filter styling */
+    .university-filter {
+        background-color: #f3f4f6;
+        color: #6b7280;
+        border: 1px solid #e5e7eb;
+    }
+
+    .university-filter:hover {
+        background-color: #e5e7eb;
+        color: #374151;
+    }
+
+    .university-filter.active {
+        background-color: #0d9488;
+        color: white;
+        border-color: #0d9488;
+    }
+
+    .university-filter.active:hover {
+        background-color: #0f766e;
+    }
+</style>
+
+<body>
+     <header class="top">
+        <div class="wrap">
+            <div class="nav">
+                <a href="buyer-dashboard.html" class="logo" aria-label="Dashboard | Buyer"><b>
+                        <img src="./images/app_logo.png" alt="">
+                    </b>unitrade <span style="color: var(--or);">inc.</span></a>
+                <nav class="links" id="links">
+                    <a href="buyer-dashboard.html" class="on">Dashboard</a>
+                    <a href="buyer-orders.html">My orders</a>
+                    <a href="seller-dashboard.html">Sell</a>
+                    <div class="menu d-only">
+                        <button id="profileBtn" aria-haspopup="true" aria-expanded="false"><span
+                                class="name">Loading...</span> &#9662;</button>
+                        <div class="drop" id="drop">
+                            <a href="profile-settings.html">Settings</a>
+                            <button class="logout">Logout</button>
                         </div>
                     </div>
-                    
-                    <div class="border-t border-gray-200 pt-2 mt-2">
-                        <div class="px-3 py-2">
-                            <span id="userNameMobile" class="text-gray-700 text-xs">Loading...</span>
-                        </div>
-                        <button onclick="logout()" class="text-red-600 hover:text-red-800 block w-full text-left px-3 py-2 rounded-md text-sm font-medium">
-                            <i class="fas fa-sign-out-alt mr-2"></i>Logout
-                        </button>
-                    </div>
-                </div>
+                    <a href="profile-settings.html" class="m-only">Settings</a>
+                    <span class="who m-only name" style="padding:9px 15px">Loading...</span>
+                    <button class="logout m-only" style="color:var(--err)">Logout</button>
+                </nav>
+                <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Main Content -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <!-- Search and Categories -->
-        <div class="mb-8">
-            <div class="flex flex-col md:flex-row gap-4 mb-6">
-                <div class="flex-1">
-                    <input type="text" id="searchInput" placeholder="Search products..." 
-                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent">
-                </div>
-                <button onclick="searchProducts()" class="bg-teal-600 text-white px-6 py-2 rounded-lg hover:bg-teal-700">
-                    <i class="fas fa-search mr-2"></i>Search
-                </button>
-            </div>
-            
-            <!-- University Filter -->
-            <div class="mb-6">
-                <div class="flex items-center gap-4">
-                    <span class="text-sm font-medium text-gray-700">Filter by University:</span>
-                    <div class="flex gap-2">
-                        <button id="myUniversityBtn" onclick="filterByUniversity('my')" 
-                                class="university-filter active px-4 py-2 rounded-lg text-sm font-medium transition-colors">
-                            <i class="fas fa-university mr-2"></i>My University
-                        </button>
-                        <button id="allUniversitiesBtn" onclick="filterByUniversity('all')" 
-                                class="university-filter px-4 py-2 rounded-lg text-sm font-medium transition-colors">
-                            <i class="fas fa-globe mr-2"></i>All Universities
-                        </button>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Categories -->
-            <div class="flex flex-wrap gap-2">
-                <button class="category-chip active" onclick="filterByCategory('All')">
-                    <i class="fas fa-th-large text-sm mr-2"></i>
-                    <span>All</span>
-                </button>
-                <button class="category-chip" onclick="filterByCategory('Food & Beverages')">
-                    <i class="fas fa-utensils text-sm mr-2"></i>
-                    <span>Food & Beverages</span>
-                </button>
-                <button class="category-chip" onclick="filterByCategory('Clothing')">
-                    <i class="fas fa-tshirt text-sm mr-2"></i>
-                    <span>Clothing</span>
-                </button>
-                <button class="category-chip" onclick="filterByCategory('Accessories')">
-                    <i class="fas fa-gem text-sm mr-2"></i>
-                    <span>Accessories</span>
-                </button>
-                <button class="category-chip" onclick="filterByCategory('Gadgets & Electronics')">
-                    <i class="fas fa-laptop text-sm mr-2"></i>
-                    <span>Gadgets & Electronics</span>
-                </button>
-                <button class="category-chip" onclick="filterByCategory('Personal Care & Beauty')">
-                    <i class="fas fa-spa text-sm mr-2"></i>
-                    <span>Personal Care & Beauty</span>
-                </button>
-                <button class="category-chip" onclick="filterByCategory('Books & Stationery')">
-                    <i class="fas fa-book text-sm mr-2"></i>
-                    <span>Books & Stationery</span>
-                </button>
+    <main class="wrap">
+        <section class="hero">
+            <h1>Hi <span class="name">there</span>, what are you after today?</h1>
+            <p class="mute">Fresh listings from students around you.</p>
+            <form class="search" id="searchForm" role="search">
+                <input class="input" type="search" id="searchInput" placeholder="Search products..."
+                    aria-label="Search products">
+                <button class="btn btn-or" type="submit">Search</button>
+            </form>
+        </section>
+
+        <div class="tools">
+            <div class="seg" role="group" aria-label="Filter by university">
+                <button class="chip on" data-scope="my">My university</button>
+                <button class="chip" data-scope="all">All universities</button>
             </div>
         </div>
+        <div class="chips" id="cats" role="group" aria-label="Categories"></div>
 
-        <!-- Featured Items -->
-        <div>
-            <h2 class="text-2xl font-bold text-gray-900 mb-6">Featured Items</h2>
-            <div id="productsContainer" class="grid md:grid-cols-3 gap-6">
-                <div class="col-span-full text-center py-12">
-                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-teal-600 mx-auto mb-4"></div>
-                    <p class="text-gray-500">Loading products...</p>
-                </div>
+        <h2 style="font-size:28px;margin-top:10px">Featured items</h2>
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="grid" id="productsContainer">
+            <div class="state"><span class="spin"></span>
+                <p style="margin-top:14px">Loading products...</p>
             </div>
         </div>
-    </div>
+    </main>
 
-    <script>
-        // Global variables
-        let auth, db;
-        let allProducts = [];
-        let currentUserUniversity = '';
-        let currentUniversityFilter = 'my'; // 'my' or 'all'
+    <script src="js/firebase-config-public.js"></script>
+    <script src="js/firebase-init.js"></script>
+    <script type="module">
+        const FB = 'https://www.gstatic.com/firebasejs/10.7.1/';
+        const CATEGORIES = ['All', 'Food & Beverages', 'Clothing', 'Accessories', 'Gadgets & Electronics', 'Personal Care & Beauty', 'Books & Stationery'];
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-        // Mobile menu toggle function
-        function toggleMobileMenu() {
-            const mobileMenu = document.getElementById('mobileMenu');
-            if (!mobileMenu) {
-                console.error('Mobile menu element not found');
-                return;
-            }
-            
-            if (mobileMenu.classList.contains('hidden')) {
-                mobileMenu.classList.remove('hidden');
-                mobileMenu.style.display = 'block';
-            } else {
-                mobileMenu.classList.add('hidden');
-                mobileMenu.style.display = 'none';
-            }
-        }
+        let auth, db, allProducts = [], userUniversity = '', scope = 'my', category = 'All';
 
-        // Mobile submenu toggle function
-        function toggleMobileSubMenu() {
-            console.log('Mobile submenu toggle clicked');
-            const mobileSubMenu = document.getElementById('mobileSubMenu');
-            if (!mobileSubMenu) {
-                console.error('Mobile submenu element not found');
-                return;
-            }
-            
-            if (mobileSubMenu.classList.contains('hidden')) {
-                mobileSubMenu.classList.remove('hidden');
-                console.log('Mobile submenu shown');
-            } else {
-                mobileSubMenu.classList.add('hidden');
-                console.log('Mobile submenu hidden');
-            }
-        }
-
-        // Tablet menu toggle function
-        function toggleTabletMenu() {
-            const tabletMenu = document.getElementById('tabletMenu');
-            if (!tabletMenu) {
-                console.error('Tablet menu element not found');
-                return;
-            }
-            
-            if (tabletMenu.classList.contains('hidden')) {
-                tabletMenu.classList.remove('hidden');
-            } else {
-                tabletMenu.classList.add('hidden');
-            }
-        }
-
-        // Close tablet menu when clicking outside
-        document.addEventListener('click', function(event) {
-            const tabletMenu = document.getElementById('tabletMenu');
-            const tabletButton = event.target.closest('button[onclick="toggleTabletMenu()"]');
-            
-            if (tabletMenu && !tabletMenu.contains(event.target) && !tabletButton) {
-                tabletMenu.classList.add('hidden');
-            }
+        // ---------- Navigation ----------
+        const links = $('links'), drop = $('drop'), profileBtn = $('profileBtn');
+        $('burger').onclick = () => {
+            const open = links.classList.toggle('open');
+            $('burger').setAttribute('aria-expanded', open);
+        };
+        profileBtn.onclick = () => {
+            const open = drop.classList.toggle('open');
+            profileBtn.setAttribute('aria-expanded', open);
+        };
+        document.addEventListener('click', e => {
+            if (!e.target.closest('.menu')) drop.classList.remove('open');
+        });
+        document.querySelectorAll('.logout').forEach(b => b.onclick = () => {
+            (auth ? auth.signOut() : Promise.resolve()).finally(() => location.href = 'index.html');
         });
 
-        // Check user type from Firestore
-        async function checkUserType(user) {
-            try {
-                const { collection, query, where, getDocs } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js');
-                
-                const usersRef = collection(db, 'users');
-                const q = query(usersRef, where('email', '==', user.email));
-                const querySnapshot = await getDocs(q);
+        // ---------- Categories, university scope, search ----------
+        $('cats').innerHTML = CATEGORIES.map(c => `<button class="chip${c === 'All' ? ' on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+        $('cats').onclick = e => {
+            const chip = e.target.closest('.chip'); if (!chip) return;
+            category = chip.dataset.cat;
+            document.querySelectorAll('#cats .chip').forEach(c => c.classList.toggle('on', c === chip));
+            applyFilters();
+        };
+        document.querySelector('.seg').onclick = e => {
+            const btn = e.target.closest('.chip'); if (!btn) return;
+            scope = btn.dataset.scope;
+            document.querySelectorAll('.seg .chip').forEach(c => c.classList.toggle('on', c === btn));
+            applyFilters();
+        };
+        $('searchForm').onsubmit = e => { e.preventDefault(); applyFilters(); };
+        $('searchInput').oninput = applyFilters;
 
-                if (!querySnapshot.empty) {
-                    const userData = querySnapshot.docs[0].data();
-                    // All users are buyers by default, allow access
-                    const userName = user.displayName || userData.fullName || 'Buyer';
-                    document.getElementById('userName').textContent = userName;
-                    document.getElementById('userNameMobile').textContent = userName;
-                    
-                    // Store user's university for filtering
-                    currentUserUniversity = userData.university || userData.sellerUniversity || '';
-                    console.log('User authenticated as buyer:', userName, 'University:', currentUserUniversity);
-                    
-                    // Load products after successful authentication
-                    await loadProducts();
-                    
-                    // Set up real-time search
-                    setupSearchListener();
-                } else {
-                    // User not found in database, redirect to login
-                    console.log('User not found in database, redirecting to login');
-                    window.location.href = 'buyer-login.html';
-                }
+        // ---------- Rendering ----------
+        function showState(icon, title, text) {
+            $('count').textContent = '';
+            $('productsContainer').innerHTML = `<div class="state"><div class="big">${icon}</div><h3>${esc(title)}</h3><p>${esc(text)}</p></div>`;
+        }
+
+        function displayProducts(products) {
+            $('count').textContent = `Showing ${products.length} item${products.length === 1 ? '' : 's'}`;
+            if (!products.length) return showState('📦', 'No products found', 'Check back later for new listings!');
+
+            $('productsContainer').innerHTML = products.map(p => {
+                const img = (p.imageUrls && p.imageUrls[0]) || p.imageUrl;
+                return `<a class="card" href="product-details.html?id=${encodeURIComponent(p.id)}">
+        <div class="pic">${img ? `<img src="${esc(img)}" alt="${esc(p.title || 'Product')}" loading="lazy">` : '🛍️'}</div>
+        <div class="body">
+          <span class="tag">${esc(p.category || 'Uncategorized')}</span>
+          <h3>${esc(p.title || 'Untitled Item')}</h3>
+          <p class="desc">${esc(p.description || 'No description available')}</p>
+          <div class="meta"><b>GHS ${esc(p.price || 0)}</b><span>${esc(p.paymentMethod || 'Momo')}</span></div>
+        </div></a>`;
+            }).join('');
+        }
+
+        // A broken image falls back to the placeholder
+        $('productsContainer').addEventListener('error', e => {
+            if (e.target.tagName === 'IMG') e.target.replaceWith('🛍️');
+        }, true);
+
+        function applyFilters() {
+            const term = $('searchInput').value.trim().toLowerCase();
+            displayProducts(allProducts.filter(p =>
+                (scope !== 'my' || !userUniversity || p.university === userUniversity) &&
+                (category === 'All' || p.category === category) &&
+                (!term || [p.title, p.description, p.category].some(f => (f || '').toLowerCase().includes(term)))
+            ));
+        }
+
+        // ---------- Firebase ----------
+        async function loadProducts() {
+            try {
+                const { collection, getDocs } = await import(FB + 'firebase-firestore.js');
+                const snapshot = await getDocs(collection(db, 'items'));
+                const time = p => p.createdAt?.toDate ? p.createdAt.toDate() : new Date(p.createdAt || 0);
+                allProducts = snapshot.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => time(b) - time(a)); // newest first
+                applyFilters();
             } catch (error) {
-                console.error('Error checking user type:', error);
-                window.location.href = 'buyer-login.html';
+                console.error('Error loading products:', error);
+                showState('⚠️', 'Error', 'Failed to load products: ' + error.message);
             }
         }
 
-        // Initialize the app
-        async function initApp() {
+        async function start(user) {
             try {
-                console.log('🚀 Initializing app...');
-                
-                // Initialize Firebase with fallback
-                const firebaseConfig = window.FIREBASE_CONFIG || {
+                const { collection, query, where, getDocs } = await import(FB + 'firebase-firestore.js');
+                const snap = await getDocs(query(collection(db, 'users'), where('email', '==', user.email)));
+                if (snap.empty) return location.href = 'buyer-login.html'; // not in the database
+
+                const data = snap.docs[0].data();
+                const name = user.displayName || data.fullName || 'Buyer';
+                // Full name in the navigation, first name in the greeting
+                document.querySelectorAll('.name').forEach(el => el.textContent = el.closest('.nav') ? name : name.split(' ')[0]);
+                userUniversity = data.university || data.sellerUniversity || '';
+                await loadProducts();
+            } catch (error) {
+                console.error('Error checking user type:', error);
+                location.href = 'buyer-login.html';
+            }
+        }
+
+        (async function init() {
+            try {
+                const config = window.FIREBASE_CONFIG || {
                     apiKey: "AIzaSyBzyKtEKbUMt66t9Sfk_onbOcJNic_t5oc",
                     authDomain: "unitrade-d74e9.firebaseapp.com",
                     projectId: "unitrade-d74e9",
@@ -371,301 +251,24 @@
                     appId: "1:619229942843:web:8eced8b46057a24b04f81e",
                     measurementId: "G-6DPM2BCY97"
                 };
-                
-                let firebaseInit;
                 if (window.initializeFirebase) {
-                    firebaseInit = await window.initializeFirebase(firebaseConfig);
+                    ({ auth, db } = await window.initializeFirebase(config));
                 } else {
-                    // Fallback to direct initialization
-                    const { initializeApp, getApps, getApp } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js');
-                    const { getAuth } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js');
-                    const { getFirestore } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js');
-                    
-                    let app;
-                    if (!getApps().length) {
-                        app = initializeApp(firebaseConfig);
-                    } else {
-                        app = getApp();
-                    }
-                    firebaseInit = {
-                        app: app,
-                        auth: getAuth(app),
-                        db: getFirestore(app)
-                    };
+                    const { initializeApp, getApps, getApp } = await import(FB + 'firebase-app.js');
+                    const { getAuth } = await import(FB + 'firebase-auth.js');
+                    const { getFirestore } = await import(FB + 'firebase-firestore.js');
+                    const app = getApps().length ? getApp() : initializeApp(config);
+                    auth = getAuth(app); db = getFirestore(app);
                 }
-                
-                auth = firebaseInit.auth;
-                db = firebaseInit.db;
-                
-                console.log('✅ Firebase initialized');
-                
-                // Set up auth listener
-                auth.onAuthStateChanged((user) => {
-                    if (user) {
-                        // Check if user is a buyer
-                        checkUserType(user);
-                    } else {
-                        // Redirect to login if not authenticated
-                        console.log('No user authenticated, redirecting to login');
-                        window.location.href = 'buyer-login.html';
-                    }
-                });
-                
+                auth.onAuthStateChanged(user => user ? start(user) : location.href = 'buyer-login.html');
             } catch (error) {
-                console.error('❌ Initialization failed:', error);
-                showError('Failed to initialize app: ' + error.message);
+                console.error('Initialization failed:', error);
+                showState('⚠️', 'Error', 'Failed to initialize app: ' + error.message);
             }
-        }
-
-        // Load products
-        async function loadProducts() {
-            try {
-                console.log('🔄 Loading products...');
-                
-                // Import Firebase functions
-                const { collection, getDocs, query, orderBy } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js');
-                
-                // Query with ordering by createdAt descending (newest first)
-                const productsRef = collection(db, 'items');
-                const q = query(productsRef, orderBy('createdAt', 'desc'));
-                const snapshot = await getDocs(q);
-                
-                console.log('📊 Found', snapshot.size, 'items');
-                
-                allProducts = [];
-                snapshot.forEach(doc => {
-                    const data = doc.data();
-                    console.log('📦 Product data:', doc.id, {
-                        title: data.title,
-                        imageUrl: data.imageUrl,
-                        imageUrls: data.imageUrls,
-                        hasImages: !!(data.imageUrl || (data.imageUrls && data.imageUrls.length > 0)),
-                        createdAt: data.createdAt
-                    });
-                    allProducts.push({ id: doc.id, ...data });
-                });
-                
-                // Sort by createdAt descending (newest first) as fallback
-                allProducts.sort((a, b) => {
-                    const timestampA = a.createdAt?.toDate ? a.createdAt.toDate() : new Date(a.createdAt || 0);
-                    const timestampB = b.createdAt?.toDate ? b.createdAt.toDate() : new Date(b.createdAt || 0);
-                    return timestampB - timestampA;
-                });
-                
-                console.log('📅 Products sorted by newest first');
-                displayProducts(allProducts);
-                
-            } catch (error) {
-                console.error('❌ Error loading products:', error);
-                showError('Failed to load products: ' + error.message);
-            }
-        }
-
-        // Display products
-        function displayProducts(products) {
-            const container = document.getElementById('productsContainer');
-            
-            if (products.length === 0) {
-                container.innerHTML = `
-                    <div class="col-span-full text-center py-12">
-                        <i class="fas fa-box-open text-6xl text-gray-300 mb-4"></i>
-                        <h3 class="text-xl font-semibold text-gray-600 mb-2">No products found</h3>
-                        <p class="text-gray-500">Check back later for new listings!</p>
-                    </div>
-                `;
-                return;
-            }
-            
-            container.innerHTML = products.map(product => {
-                // Handle images - check for imageUrls array first, then imageUrl
-                let imageHtml = '';
-                if (product.imageUrls && product.imageUrls.length > 0) {
-                    imageHtml = `<img src="${product.imageUrls[0]}" alt="${product.title || 'Product'}" class="w-full h-48 object-cover rounded-lg mb-4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">`;
-                } else if (product.imageUrl) {
-                    imageHtml = `<img src="${product.imageUrl}" alt="${product.title || 'Product'}" class="w-full h-48 object-cover rounded-lg mb-4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">`;
-                }
-                
-                return `
-                    <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition duration-300 cursor-pointer product-card" 
-                         data-category="${product.category || 'Uncategorized'}"
-                         onclick="viewProduct('${product.id}')">
-                        ${imageHtml}
-                        <div class="w-full h-48 bg-gray-200 rounded-lg mb-4 flex items-center justify-center" style="display: ${imageHtml ? 'none' : 'flex'};">
-                            <i class="fas fa-image text-4xl text-gray-400"></i>
-                        </div>
-                        <h3 class="text-lg font-semibold text-gray-900 mb-2">${product.title || 'Untitled Item'}</h3>
-                        <p class="text-sm text-gray-500 mb-2">${product.category || 'Uncategorized'}</p>
-                        <p class="text-gray-600 text-sm mb-3 line-clamp-2">${product.description || 'No description available'}</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-xl font-bold text-teal-600">GHS ${product.price || 0}</span>
-                            <span class="text-sm text-gray-500">${product.paymentMethod || 'Momo'}</span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // View product
-        function viewProduct(productId) {
-            window.location.href = `product-details.html?id=${productId}`;
-        }
-
-        // Search products
-        function searchProducts() {
-            applyFilters();
-        }
-
-        // Filter by category
-        function filterByCategory(category) {
-            // Update active category
-            document.querySelectorAll('.category-chip').forEach(chip => {
-                chip.classList.remove('active');
-            });
-            event.target.closest('.category-chip').classList.add('active');
-            
-            // Apply all filters
-            applyFilters();
-        }
-
-        // Filter by university
-        function filterByUniversity(filterType) {
-            currentUniversityFilter = filterType;
-            
-            // Update active university filter button
-            document.querySelectorAll('.university-filter').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            
-            if (filterType === 'my') {
-                document.getElementById('myUniversityBtn').classList.add('active');
-            } else {
-                document.getElementById('allUniversitiesBtn').classList.add('active');
-            }
-            
-            // Apply university filter
-            applyFilters();
-        }
-
-        // Apply all active filters
-        function applyFilters() {
-            let filtered = allProducts;
-            
-            // Apply university filter
-            if (currentUniversityFilter === 'my' && currentUserUniversity) {
-                console.log('🔍 Filtering by university:', currentUserUniversity);
-                console.log('🔍 Products before filter:', filtered.length);
-                filtered = filtered.filter(product => {
-                    const matches = product.university === currentUserUniversity;
-                    if (!matches) {
-                        console.log('❌ Product filtered out:', product.title, 'University:', product.university);
-                    }
-                    return matches;
-                });
-                console.log('🔍 Products after filter:', filtered.length);
-            } else if (currentUniversityFilter === 'all') {
-                console.log('🌍 Showing all universities');
-            }
-            
-            // Apply category filter
-            const activeCategory = document.querySelector('.category-chip.active');
-            if (activeCategory) {
-                const category = activeCategory.textContent.trim();
-                if (category !== 'All') {
-                    filtered = filtered.filter(product => product.category === category);
-                }
-            }
-            
-            // Apply search filter
-            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-            if (searchTerm) {
-                filtered = filtered.filter(product => 
-                    product.title.toLowerCase().includes(searchTerm) ||
-                    product.description.toLowerCase().includes(searchTerm) ||
-                    product.category.toLowerCase().includes(searchTerm)
-                );
-            }
-            
-            // Sort filtered results by newest first
-            filtered.sort((a, b) => {
-                const timestampA = a.createdAt?.toDate ? a.createdAt.toDate() : new Date(a.createdAt || 0);
-                const timestampB = b.createdAt?.toDate ? b.createdAt.toDate() : new Date(b.createdAt || 0);
-                return timestampB - timestampA;
-            });
-            
-            displayProducts(filtered);
-        }
-
-        // Set up real-time search listener
-        function setupSearchListener() {
-            const searchInput = document.getElementById('searchInput');
-            if (searchInput) {
-                searchInput.addEventListener('input', function() {
-                    applyFilters();
-                });
-            }
-        }
-
-        // Logout
-        function logout() {
-            if (auth) {
-                auth.signOut().then(() => {
-                    window.location.href = 'index.html';
-                });
-            } else {
-                window.location.href = 'index.html';
-            }
-        }
-
-        // Show error
-        function showError(message) {
-            document.getElementById('productsContainer').innerHTML = `
-                <div class="col-span-full text-center py-12">
-                    <i class="fas fa-exclamation-triangle text-6xl text-red-300 mb-4"></i>
-                    <h3 class="text-xl font-semibold text-gray-600 mb-2">Error</h3>
-                    <p class="text-gray-500">${message}</p>
-                </div>
-            `;
-        }
-
-        // Start the app
-        initApp();
+        })();
     </script>
 
-    <style>
-        .gradient-bg {
-            background: linear-gradient(135deg, rgba(0, 77, 64, 0.08) 0%, rgba(20, 184, 166, 0.1) 100%);
-        }
-        
-        .category-chip {
-            display: inline-flex;
-            align-items: center;
-            padding: 8px 16px;
-            background: white;
-            border: 2px solid #e5e7eb;
-            border-radius: 20px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 500;
-            color: #6b7280;
-        }
-        
-        .category-chip:hover {
-            border-color: #14b8a6;
-            color: #14b8a6;
-        }
-        
-        .category-chip.active {
-            background: #14b8a6;
-            border-color: #14b8a6;
-            color: white;
-        }
-        
-        .line-clamp-2 {
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-    </style>
+
 </body>
+
 </html>

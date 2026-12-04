@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Profile Settings - Unitrade</title>
+    <link rel="icon" type="image/png" href="./images/app_logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="js/university-service.js"></script>
+    
+    <style>
+        .layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 22px;
+            align-items: start;
+            padding-bottom: 80px
+        }
+
+        @media(max-width:860px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .me {
+            text-align: center
+        }
+
+        .avatar-wrap {
+            position: relative;
+            width: 132px;
+            height: 132px;
+            margin: 6px auto 16px
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--peach);
+            border: 4px solid var(--surface);
+            box-shadow: var(--shadow);
+            display: grid;
+            place-items: center;
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--or-d)
+        }
+
+        img.avatar {
+            display: block
+        }
+
+        .cam {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--or);
+            color: var(--on-or);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            margin: 0;
+            font-size: 18px;
+            border: 3px solid var(--surface)
+        }
+
+        .cam:hover {
+            background: var(--ink);
+            color: var(--bg)
+        }
+
+        .me h2 {
+            font-size: 22px;
+            margin-bottom: 2px
+        }
+
+        .me p {
+            font-size: 14px;
+            word-break: break-all
+        }
+
+        .panel+.panel {
+            margin-top: 22px
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 6px
+        }
+
+        .msg {
+            margin-bottom: 18px
+        }
+
+        [hidden] {
+            display: none !important
+        }
+    </style>
+</head>
+
+<body>
+    <header class="top">
+        <div class="wrap">
+            <div class="nav">
+                <a href="buyer-dashboard.html" class="logo" aria-label="Unitrade home"><b>
+                        <img src="./images/app_logo.png" alt="">
+                        </b>unitrade <span style="color: var(--or);">inc.</span></a>
+                <nav class="links" id="links">
+                    <a href="buyer-dashboard.html">Dashboard</a>
+                    <a href="buyer-orders.html">My orders</a>
+                    <a href="seller-dashboard.html">Sell</a>
+                    <a href="profile-settings.html" class="on">Profile</a>
+                    <button id="logout" style="color:var(--err)">Logout</button>
+                </nav>
+                <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="hero">
+            <h1>Profile settings</h1>
+            <p class="mute">Manage your account information and preferences.</p>
+        </section>
+
+        <div class="layout">
+            <aside class="panel me">
+                <div class="avatar-wrap">
+                    <div class="avatar" id="avatar">?</div>
+                    <label class="cam" for="imageUpload" title="Change profile picture"
+                        aria-label="Change profile picture">📷</label>
+                    <input type="file" id="imageUpload" accept="image/*" hidden>
+                </div>
+                <h2 id="meName">Loading...</h2>
+                <p class="mute" id="meEmail"></p>
+                <p class="mute" style="margin-top:10px;font-size:13px">Tap the camera to change your picture, then save
+                    your changes.</p>
+            </aside>
+
+            <div>
+                <section class="panel">
+                    <h2>Your details</h2>
+                    <div id="profileMsg" class="error msg" role="alert"></div>
+                    <form id="profileForm" novalidate>
+                        <div class="grid2">
+                            <div class="field"><label for="fullName">Full name</label><input class="input" id="fullName"
+                                    required></div>
+                            <div class="field"><label for="email">Email address</label><input class="input" type="email"
+                                    id="email" readonly><small>Email cannot be changed.</small></div>
+                            <div class="field"><label for="phone">Phone number</label><input class="input" type="tel"
+                                    id="phone" required></div>
+                            <div class="field"><label for="university">University</label>
+                                <select class="input" id="university" required>
+                                    <option value="">Loading universities...</option>
+                                </select>
+                            </div>
+                            <div class="field" data-extra="studentId" hidden><label for="studentId">Student
+                                    ID</label><input class="input" id="studentId"></div>
+                            <div class="field" data-extra="username" hidden><label for="username">Username</label><input
+                                    class="input" id="username"></div>
+                            <div class="field" data-extra="schoolId" hidden><label for="schoolId">School
+                                    ID</label><input class="input" id="schoolId"></div>
+                            <div class="field" data-extra="hostel" hidden><label for="hostel">Hostel</label><input
+                                    class="input" id="hostel"></div>
+                        </div>
+                        <div class="buttons">
+                            <button type="button" class="btn btn-line" id="cancelBtn">Cancel</button>
+                            <button type="submit" class="btn btn-or" id="saveBtn">Save changes</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="panel">
+                    <h2>Change password</h2>
+                    <div id="pwMsg" class="error msg" role="alert"></div>
+                    <form id="passwordForm" novalidate>
+                        <div class="grid2">
+                            <div class="field"><label for="currentPassword">Current password</label><input class="input"
+                                    type="password" id="currentPassword" autocomplete="current-password" required></div>
+                            <div></div>
+                            <div class="field"><label for="newPassword">New password</label><input class="input"
+                                    type="password" id="newPassword" autocomplete="new-password" required><small>At
+                                    least 6 characters.</small></div>
+                            <div class="field"><label for="confirmPassword">Confirm new password</label><input
+                                    class="input" type="password" id="confirmPassword" autocomplete="new-password"
+                                    required></div>
+                        </div>
+                        <div class="buttons"><button type="submit" class="btn btn-line btn-danger" id="pwBtn">Change
+                                password</button></div>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, onAuthStateChanged, signOut, updatePassword, reauthenticateWithCredential, EmailAuthProvider, updateProfile } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import { getFirestore, collection, query, where, getDocs, updateDoc, doc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        const MODE = 'buyer';               // 'seller' or 'buyer'
+        const LOGIN = 'buyer-login.html';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBzyKtEKbUMt66t9Sfk_onbOcJNic_t5oc",
+            authDomain: "unitrade-d74e9.firebaseapp.com",
+            projectId: "unitrade-d74e9",
+            storageBucket: "unitrade-d74e9.firebasestorage.app",
+            messagingSenderId: "619229942843",
+            appId: "1:619229942843:web:8eced8b46057a24b04f81e",
+            measurementId: "G-6DPM2BCY97"
+        };
+        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+        const auth = getAuth(app), db = getFirestore(app);
+
+        const $ = id => document.getElementById(id);
+        const UNIVERSITIES = {
+            'university-of-ghana': 'University of Ghana',
+            'knust': 'Kwame Nkrumah University of Science and Technology',
+            'university-of-cape-coast': 'University of Cape Coast',
+            'university-of-education': 'University of Education, Winneba',
+            'ashesi-university': 'Ashesi University',
+            'central-university': 'Central University',
+            'presbyterian-university': 'Presbyterian University',
+            'valley-view-university': 'Valley View University',
+            'methodist-university': 'Methodist University',
+            'other': 'Other University'
+        };
+        // Form field id -> Firestore field name
+        const EXTRA = { studentId: 'studentId', username: 'username', schoolId: 'schoolID', hostel: 'hostel' };
+
+        let currentUser = null, userData = null, newAvatar = null;
+
+        // ---------- Navigation ----------
+        $('burger').onclick = () => $('burger').setAttribute('aria-expanded', $('links').classList.toggle('open'));
+        $('logout').onclick = async () => {
+            if (!confirm('Are you sure you want to logout?')) return;
+            try { await signOut(auth); location.href = 'index.html'; }
+            catch (e) { console.error('Error signing out:', e); alert('Error signing out. Please try again.'); }
+        };
+
+        function say(box, text, ok = false) {
+            box.textContent = text; box.classList.toggle('ok', ok); box.classList.add('show');
+            box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+        const hide = box => box.classList.remove('show');
+
+        // ---------- Auth ----------
+        onAuthStateChanged(auth, async user => {
+            if (!user) return location.href = LOGIN;
+            if (!user.emailVerified) {
+                alert('Please verify your email before accessing the dashboard.');
+                return location.href = 'email-verification.html';
+            }
+            currentUser = user;
+            await loadUserData();
+        });
+
+        // Only YOUR record is fetched: by uid first, then by email
+        async function findUser() {
+            let snap = await getDocs(query(collection(db, 'users'), where('uid', '==', currentUser.uid)));
+            if (snap.empty) snap = await getDocs(query(collection(db, 'users'), where('email', '==', currentUser.email)));
+            return snap.empty ? null : { id: snap.docs[0].id, ...snap.docs[0].data() };
+        }
+
+        // The university list may be filled in by js/university-service.js; fall back to the built-in list
+        async function prepareUniversities() {
+            const sel = $('university');
+            for (let i = 0; i < 15 && sel.options.length <= 1; i++) await new Promise(r => setTimeout(r, 100));
+            if (sel.options.length <= 1) {
+                sel.innerHTML = '<option value="">Select university</option>' +
+                    Object.entries(UNIVERSITIES).map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
+            }
+        }
+
+        function activeFields() {
+            if (MODE === 'seller' || userData.userType === 'seller') return ['username', 'schoolId', 'hostel'];
+            return userData.userType === 'buyer' ? ['studentId'] : [];
+        }
+
+        function showAvatar(src, name) {
+            const box = $('avatar');
+            if (src) { const img = document.createElement('img'); img.className = 'avatar'; img.id = 'avatar'; img.alt = 'Profile picture'; img.src = src; box.replaceWith(img); }
+            else { const d = document.createElement('div'); d.className = 'avatar'; d.id = 'avatar'; d.textContent = (name || '?').trim().charAt(0).toUpperCase(); box.replaceWith(d); }
+        }
+
+        async function loadUserData() {
+            try {
+                userData = await findUser();
+                if (!userData) return say($('profileMsg'), 'User data not found. Please complete your registration first.');
+
+                await prepareUniversities();
+                $('fullName').value = userData.fullName || '';
+                $('email').value = userData.email || currentUser.email || '';
+                $('phone').value = userData.phone || '';
+                const sel = $('university');
+                if (userData.university && ![...sel.options].some(o => o.value === userData.university))
+                    sel.add(new Option(UNIVERSITIES[userData.university] || userData.university, userData.university));
+                sel.value = userData.university || '';
+
+                const active = activeFields();
+                document.querySelectorAll('[data-extra]').forEach(el => {
+                    const key = el.dataset.extra, on = active.includes(key);
+                    el.hidden = !on;
+                    $(key).required = on && MODE === 'seller';
+                    if (on) $(key).value = userData[EXTRA[key]] || '';
+                });
+
+                $('meName').textContent = userData.fullName || 'Your profile';
+                $('meEmail').textContent = userData.email || currentUser.email;
+                newAvatar = null;
+                showAvatar(userData.avatarUrl, userData.fullName);
+            } catch (error) {
+                console.error('Error loading user data:', error);
+                say($('profileMsg'), 'Error loading user data: ' + error.message);
+            }
+        }
+
+        // ---------- Profile picture (shrunk to a small square-ish image, saved with the profile) ----------
+        $('imageUpload').onchange = e => {
+            const file = e.target.files[0]; if (!file) return;
+            const url = URL.createObjectURL(file), img = new Image();
+            img.onload = () => {
+                const scale = Math.min(1, 256 / Math.max(img.width, img.height));
+                const c = document.createElement('canvas');
+                c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+                c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                URL.revokeObjectURL(url);
+                newAvatar = c.toDataURL('image/jpeg', 0.8);
+                showAvatar(newAvatar);
+            };
+            img.onerror = () => { URL.revokeObjectURL(url); say($('profileMsg'), 'Could not read that image.'); };
+            img.src = url;
+            e.target.value = '';
+        };
+
+        // ---------- Save profile ----------
+        $('cancelBtn').onclick = () => { if (confirm('Are you sure you want to cancel? All unsaved changes will be lost.')) { hide($('profileMsg')); loadUserData(); } };
+
+        $('profileForm').onsubmit = async e => {
+            e.preventDefault(); hide($('profileMsg'));
+            if (!userData) return;
+            const data = { fullName: $('fullName').value.trim(), phone: $('phone').value.trim(), university: $('university').value, updatedAt: new Date() };
+            if (!data.fullName || !data.phone || !data.university) return say($('profileMsg'), 'Please fill in your name, phone number and university.');
+            for (const key of activeFields()) {
+                const v = $(key).value.trim();
+                if ($(key).required && !v) return say($('profileMsg'), 'Please fill in all required fields.');
+                data[EXTRA[key]] = v;
+            }
+            if (newAvatar) data.avatarUrl = newAvatar;
+
+            const btn = $('saveBtn');
+            btn.innerHTML = '<span class="spin"></span>Saving...'; btn.disabled = true;
+            try {
+                await updateDoc(doc(db, 'users', userData.id), data);
+                await updateProfile(currentUser, { displayName: data.fullName });
+                Object.assign(userData, data); newAvatar = null;
+                $('meName').textContent = data.fullName;
+                say($('profileMsg'), 'Profile updated successfully!', true);
+            } catch (error) {
+                console.error('Error updating profile:', error);
+                say($('profileMsg'), 'Error updating profile. Please try again.');
+            }
+            btn.textContent = 'Save changes'; btn.disabled = false;
+        };
+
+        // ---------- Change password ----------
+        $('passwordForm').onsubmit = async e => {
+            e.preventDefault(); hide($('pwMsg'));
+            const current = $('currentPassword').value, next = $('newPassword').value, confirm2 = $('confirmPassword').value;
+            if (next !== confirm2) return say($('pwMsg'), 'New passwords do not match!');
+            if (next.length < 6) return say($('pwMsg'), 'New password must be at least 6 characters long!');
+
+            const btn = $('pwBtn');
+            btn.innerHTML = '<span class="spin"></span>Updating...'; btn.disabled = true;
+            try {
+                await reauthenticateWithCredential(currentUser, EmailAuthProvider.credential(currentUser.email, current));
+                await updatePassword(currentUser, next);
+                $('passwordForm').reset();
+                say($('pwMsg'), 'Password changed successfully!', true);
+            } catch (error) {
+                console.error('Error changing password:', error);
+                const messages = {
+                    'auth/wrong-password': 'Current password is incorrect.',
+                    'auth/invalid-credential': 'Current password is incorrect.',
+                    'auth/weak-password': 'New password is too weak.',
+                    'auth/too-many-requests': 'Too many attempts. Please try again later.'
+                };
+                say($('pwMsg'), messages[error.code] || 'Error changing password. Please try again.');
+            }
+            btn.textContent = 'Change password'; btn.disabled = false;
+        };
+    </script>
+</body>
+
+</html>

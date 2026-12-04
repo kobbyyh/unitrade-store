@@ -92,17 +92,7 @@
                     </label>
                     <select id="university" name="university" required
                             class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition duration-200">
-                        <option value="">Select your university</option>
-                        <option value="university-of-ghana">University of Ghana</option>
-                        <option value="knust">Kwame Nkrumah University of Science and Technology</option>
-                        <option value="university-of-cape-coast">University of Cape Coast</option>
-                        <option value="university-of-education">University of Education, Winneba</option>
-                        <option value="ashesi-university">Ashesi University</option>
-                        <option value="central-university">Central University</option>
-                        <option value="presbyterian-university">Presbyterian University</option>
-                        <option value="valley-view-university">Valley View University</option>
-                        <option value="methodist-university">Methodist University</option>
-                        <option value="other">Other</option>
+                        <option value="">Loading universities...</option>
                     </select>
                 </div>
 
@@ -199,6 +189,9 @@
         </div>
     </div>
 
+    <!-- University Service -->
+    <script src="js/university-service.js"></script>
+    
     <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
@@ -422,28 +415,98 @@
             }
         });
         
+        // Initialize app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                console.log('🚀 Initializing buyer signup page...');
+                
+                // Initialize Firebase
+                const firebaseConfig = {
+                    apiKey: "AIzaSyBzyKtEKbUMt66t9Sfk_onbOcJNic_t5oc",
+                    authDomain: "unitrade-d74e9.firebaseapp.com",
+                    projectId: "unitrade-d74e9",
+                    storageBucket: "unitrade-d74e9.appspot.com",
+                    messagingSenderId: "619229942843",
+                    appId: "1:619229942843:web:8eced8b46057a24b04f81e",
+                    measurementId: "G-6DPM2BCY97"
+                };
+                
+                const { initializeApp, getApps, getApp } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js');
+                const { getAuth } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js');
+                const { getFirestore } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js');
+                
+                let app;
+                if (!getApps().length) {
+                    app = initializeApp(firebaseConfig);
+                } else {
+                    app = getApp();
+                }
+                
+                auth = getAuth(app);
+                db = getFirestore(app);
+                
+                // Make db available globally for university service
+                window.db = db;
+                
+                console.log('✅ Firebase initialized');
+                
+                // Load universities dynamically
+                await loadUniversities();
+                
+                // Check if user is already signed in
+                auth.onAuthStateChanged((user) => {
+                    if (user) {
+                        console.log('User already signed in:', user.email);
+                        window.location.href = 'buyer-dashboard.html';
+                    }
+                });
+                
+            } catch (error) {
+                console.error('❌ Initialization failed:', error);
+            }
+        });
+
+        // Load universities from Firebase
+        async function loadUniversities() {
+            try {
+                if (window.universityService) {
+                    await window.universityService.populateSelect('university', 'Select your university');
+                    console.log('✅ Universities loaded successfully');
+                } else {
+                    console.error('University service not available');
+                }
+            } catch (error) {
+                console.error('❌ Error loading universities:', error);
+            }
+        }
+
         // University selection handler
-        document.getElementById('university').addEventListener('change', function() {
+        document.getElementById('university').addEventListener('change', async function() {
             const selectedUniversity = this.value;
             const emailInput = document.getElementById('email');
             
-            // Update email placeholder based on university selection
-            const universityDomains = {
-                'university-of-ghana': 'ug.edu.gh',
-                'knust': 'knust.edu.gh',
-                'university-of-cape-coast': 'ucc.edu.gh',
-                'university-of-education': 'uew.edu.gh',
-                'ashesi-university': 'ashesi.edu.gh',
-                'central-university': 'central.edu.gh',
-                'presbyterian-university': 'presbyuniversity.edu.gh',
-                'valley-view-university': 'vvu.edu.gh',
-                'methodist-university': 'methodistuniversity.edu.gh'
-            };
-            
-            if (universityDomains[selectedUniversity]) {
-                emailInput.placeholder = `your.email@${universityDomains[selectedUniversity]}`;
+            // Update email placeholder using university service
+            if (window.universityService) {
+                await window.universityService.updateEmailPlaceholder(selectedUniversity, 'email');
             } else {
-                emailInput.placeholder = 'your.email@university.edu';
+                // Fallback to hardcoded domains
+                const universityDomains = {
+                    'university-of-ghana': 'ug.edu.gh',
+                    'knust': 'knust.edu.gh',
+                    'university-of-cape-coast': 'ucc.edu.gh',
+                    'university-of-education': 'uew.edu.gh',
+                    'ashesi-university': 'ashesi.edu.gh',
+                    'central-university': 'central.edu.gh',
+                    'presbyterian-university': 'presbyuniversity.edu.gh',
+                    'valley-view-university': 'vvu.edu.gh',
+                    'methodist-university': 'methodistuniversity.edu.gh'
+                };
+                
+                if (universityDomains[selectedUniversity]) {
+                    emailInput.placeholder = `your.email@${universityDomains[selectedUniversity]}`;
+                } else {
+                    emailInput.placeholder = 'your.email@university.edu';
+                }
             }
         });
     </script>

@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Product Details - Unitrade Inc.</title>
+    <link rel="icon" type="image/png" href="./images/app_logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Your existing services (university names, notifications, FCM) -->
+    <script src="js/unified-notification-service.js"></script>
+    <script src="js/university-service.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-messaging-compat.js"></script>
+    <script src="js/firebase-config-public.js"></script>
+    <script src="js/firebase-init.js"></script>
+    <script src="js/fcm-service.js"></script>
+
+    <style>
+        .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 34px 0 20px;
+            font-weight: 700;
+            color: var(--or-d)
+        }
+
+        .back:hover {
+            text-decoration: underline
+        }
+
+        .detail {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 28px;
+            align-items: start;
+            padding-bottom: 30px
+        }
+
+        @media(max-width:900px) {
+            .detail {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .gallery {
+            position: sticky;
+            top: 90px
+        }
+
+        @media(max-width:900px) {
+            .gallery {
+                position: static
+            }
+        }
+
+        .main-img {
+            aspect-ratio: 4/3;
+            border-radius: 32px;
+            background: var(--peach);
+            display: grid;
+            place-items: center;
+            font-size: 96px;
+            overflow: hidden;
+            border: 1px solid var(--line)
+        }
+
+        .main-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .thumbs {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            overflow-x: auto;
+            padding: 4px
+        }
+
+        .thumbs button {
+            flex: none;
+            width: 76px;
+            height: 76px;
+            padding: 0;
+            border-radius: 18px;
+            border: 3px solid transparent;
+            overflow: hidden;
+            cursor: pointer;
+            background: none;
+            opacity: .7
+        }
+
+        .thumbs button.on {
+            border-color: var(--or);
+            opacity: 1
+        }
+
+        .thumbs img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 32px;
+            padding: 30px
+        }
+
+        .panel+.panel {
+            margin-top: 18px
+        }
+
+        .title-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            align-items: flex-start
+        }
+
+        h1 {
+            font-size: clamp(28px, 4vw, 40px)
+        }
+
+        .badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: flex-end
+        }
+
+        .badge {
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 99px;
+            white-space: nowrap
+        }
+
+        .b-urgent {
+            background: var(--err-bg);
+            color: var(--err)
+        }
+
+        .b-neg {
+            background: #DCFCE7;
+            color: #166534
+        }
+
+        @media(prefers-color-scheme:dark) {
+            .b-neg {
+                background: #10301C;
+                color: #86EFAC
+            }
+        }
+
+        .price {
+            font-size: clamp(34px, 5vw, 48px);
+            font-weight: 800;
+            letter-spacing: -.04em;
+            color: var(--or-d);
+            margin: 14px 0 20px
+        }
+
+        .specs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            padding: 18px 0;
+            border-block: 1px solid var(--line);
+            margin-bottom: 20px
+        }
+
+        @media(max-width:520px) {
+            .specs {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        .specs span,
+        .k {
+            display: block;
+            color: var(--mute);
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        .specs p {
+            font-weight: 700
+        }
+
+        .panel h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            letter-spacing: -.02em
+        }
+
+        #productDescription {
+            color: var(--mute);
+            white-space: pre-line;
+            margin-bottom: 24px
+        }
+
+        .panel .btn {
+            width: 100%;
+            font-size: 17px;
+            padding: 16px
+        }
+
+        .btn:disabled {
+            cursor: not-allowed
+        }
+
+        .seller {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 6px 0 18px
+        }
+
+        .avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--or);
+            color: var(--on-or);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 22px;
+            flex: none
+        }
+
+        .seller p:first-child {
+            font-weight: 800;
+            font-size: 18px
+        }
+
+        .seller-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .seller-info p {
+            font-weight: 700;
+            word-break: break-word
+        }
+
+        .seller-info a {
+            color: var(--or-d)
+        }
+
+        .similar {
+            padding: 40px 0 80px
+        }
+
+        .similar h2 {
+            font-size: clamp(26px, 3.6vw, 38px);
+            margin-bottom: 22px
+        }
+
+        .similar .pic {
+            height: 150px
+        }
+
+        dialog {
+            border: 0;
+            border-radius: 30px;
+            padding: 28px;
+            width: calc(100% - 32px);
+            max-width: 430px;
+            background: var(--surface);
+            color: var(--ink);
+            box-shadow: var(--shadow)
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, .55)
+        }
+
+        dialog h2 {
+            font-size: 26px;
+            margin-bottom: 14px
+        }
+
+        .sum {
+            background: var(--bg);
+            border-radius: 18px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            display: grid;
+            gap: 4px
+        }
+
+        .sum div {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        .sum .total {
+            border-top: 1px solid var(--line);
+            padding-top: 8px;
+            margin-top: 4px;
+            font-weight: 800;
+            font-size: 18px
+        }
+
+        dialog label {
+            display: block;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px
+        }
+
+        .actions .btn {
+            flex: 1;
+            padding: 14px
+        }
+
+        .note {
+            font-size: 14px;
+            color: var(--mute);
+            margin-top: 14px
+        }
+
+        #orderError {
+            margin-top: 14px
+        }
+
+        .done {
+            text-align: center
+        }
+
+        .done .big {
+            font-size: 56px
+        }
+    </style>
+</head>
+
+<body>
+    <header class="top">
+        <div class="wrap">
+            <div class="nav">
+                <a href="buyer-dashboard.html" class="logo" aria-label="Dashboard | Buyer"><b>
+                    <img src="./images/app_logo.png" alt="">
+                </b>unitrade <span style="color: var(--or);">inc.</span></a>
+                <nav class="links" id="links">
+                    <a href="buyer-dashboard.html">Dashboard</a>
+                    <a href="buyer-orders.html">My orders</a>
+                    <a href="profile-settings.html">Profile</a>
+                    <button id="logout" style="color:var(--err)">Logout</button>
+                </nav>
+                <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <a href="buyer-dashboard.html" class="back">&larr; Back to dashboard</a>
+
+        <div class="state" id="loading"><span class="spin"></span>
+            <p style="margin-top:14px">Loading product...</p>
+        </div>
+        <div class="state" id="problem" hidden>
+            <div class="big">🔍</div>
+            <h3 id="problemTitle">Product not found</h3>
+            <p class="mute" id="problemText"></p><a href="buyer-dashboard.html" class="btn btn-or"
+                style="margin-top:18px">Browse products</a>
+        </div>
+
+        <div id="view" hidden>
+            <div class="detail">
+                <div class="gallery">
+                    <div class="main-img" id="mainImage">🛍️</div>
+                    <div class="thumbs" id="thumbs"></div>
+                </div>
+
+                <div>
+                    <section class="panel">
+                        <div class="title-row">
+                            <h1 id="productName"></h1>
+                            <div class="badges"><span class="badge b-urgent" id="urgentBadge" hidden>Urgent</span><span
+                                    class="badge b-neg" id="negotiableBadge" hidden>Negotiable</span></div>
+                        </div>
+                        <div class="price" id="productPrice"></div>
+                        <div class="specs">
+                            <div><span>Category</span>
+                                <p id="productCategory"></p>
+                            </div>
+                            <div><span>Condition</span>
+                                <p id="productCondition"></p>
+                            </div>
+                            <div><span>Location</span>
+                                <p id="productLocation"></p>
+                            </div>
+                        </div>
+                        <h2>Description</h2>
+                        <p id="productDescription"></p>
+                        <button class="btn btn-or" id="orderBtn">Place order</button>
+                    </section>
+
+                    <section class="panel">
+                        <h2>Seller information</h2>
+                        <div class="seller">
+                            <div class="avatar" id="sellerAvatar">?</div>
+                            <div>
+                                <p id="sellerName"></p>
+                                <p class="mute" id="sellerUniversity" style="font-size:14px"></p>
+                            </div>
+                        </div>
+                        <div class="seller-info">
+                            <div><span class="k">Contact info</span>
+                                <p id="contactInfo"></p>
+                            </div>
+                            <div id="memberBox" hidden><span class="k">Member since</span>
+                                <p id="memberSince"></p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <section class="similar" id="similarBox" hidden>
+                <h2>Similar products</h2>
+                <div class="grid" id="similarProducts"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Order dialog -->
+    <dialog id="orderDialog">
+        <form id="orderForm">
+            <h2>Place order</h2>
+            <div class="sum">
+                <div><span class="mute">Product</span><b id="oTitle"></b></div>
+                <div><span class="mute">Price</span><b id="oPrice"></b></div>
+                <div class="total"><span>Total</span><span id="oTotal"></span></div>
+            </div>
+            <label for="quantity">Quantity</label>
+            <input class="input" type="number" id="quantity" value="1" min="1" max="10" inputmode="numeric">
+            <p class="note">The seller will be notified of your order straight away.</p>
+            <div id="orderError" class="error" role="alert"></div>
+            <div class="actions">
+                <button type="button" class="btn btn-line" id="cancelOrder">Cancel</button>
+                <button type="submit" class="btn btn-or" id="confirmOrder">Place order</button>
+            </div>
+        </form>
+        <div class="done" id="orderDone" hidden>
+            <div class="big">🎉</div>
+            <h2>Order placed!</h2>
+            <p class="mute" id="doneText"></p>
+            <a href="buyer-orders.html" class="btn btn-or" style="margin-top:20px">View my orders</a>
+        </div>
+    </dialog>
+
+    <script type="module">
+        import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import { getFirestore, collection, query, where, getDocs, doc, getDoc, addDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBzyKtEKbUMt66t9Sfk_onbOcJNic_t5oc",
+            authDomain: "unitrade-d74e9.firebaseapp.com",
+            projectId: "unitrade-d74e9",
+            storageBucket: "unitrade-d74e9.firebasestorage.app",
+            messagingSenderId: "619229942843",
+            appId: "1:619229942843:web:8eced8b46057a24b04f81e",
+            measurementId: "G-6DPM2BCY97"
+        };
+        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+        const auth = getAuth(app), db = getFirestore(app);
+
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const validImg = u => typeof u === 'string' && /^(data:|https?:|blob:)/.test(u) && !u.includes('placeholder_image');
+        const money = n => 'GHS ' + Number(n || 0).toFixed(2);
+        const title = p => p.title || p.name || 'Untitled item';
+
+        let currentUser = null, product = null, images = [];
+
+        // ---------- Navigation ----------
+        $('burger').onclick = () => $('burger').setAttribute('aria-expanded', $('links').classList.toggle('open'));
+        $('logout').onclick = async () => {
+            if (!confirm('Are you sure you want to logout?')) return;
+            try { await signOut(auth); location.href = 'index.html'; }
+            catch (e) { console.error('Error signing out:', e); alert('Error signing out. Please try again.'); }
+        };
+
+        function problem(heading, text) {
+            $('loading').hidden = true; $('view').hidden = true; $('problem').hidden = false;
+            $('problemTitle').textContent = heading; $('problemText').textContent = text || '';
+        }
+
+        // ---------- Auth ----------
+        onAuthStateChanged(auth, user => {
+            if (!user) return location.href = 'buyer-login.html';
+            if (!user.emailVerified) {
+                alert('Please verify your email before accessing the platform.');
+                return location.href = 'email-verification.html';
+            }
+            currentUser = user;
+            loadProduct();
+        });
+
+        // ---------- Product ----------
+        async function loadProduct() {
+            const id = new URLSearchParams(location.search).get('id');
+            if (!id) return problem('Product not found', 'This link is missing a product.');
+            try {
+                const snap = await getDoc(doc(db, 'items', id));
+                if (!snap.exists()) return problem('Product not found', 'It may have been removed by the seller.');
+                product = { id: snap.id, ...snap.data() };
+                showProduct();
+                await loadSeller();
+                loadSimilar();
+            } catch (error) {
+                console.error('Error loading product:', error);
+                problem('Something went wrong', 'Error loading product details: ' + error.message);
+            }
+        }
+
+        function showProduct() {
+            $('loading').hidden = true; $('view').hidden = false;
+            document.title = title(product) + ' - Unitrade';
+            $('productName').textContent = title(product);
+            $('productPrice').textContent = money(product.price);
+            $('productCategory').textContent = product.category || 'Uncategorized';
+            $('productCondition').textContent = product.condition || 'Good';
+            $('productLocation').textContent = product.location || 'Not specified';
+            $('productDescription').textContent = product.description || 'No description provided.';
+            $('urgentBadge').hidden = !product.urgent;
+            $('negotiableBadge').hidden = !product.negotiable;
+
+            // Order button state
+            const btn = $('orderBtn');
+            if (product.isSold) { btn.textContent = 'Sold'; btn.disabled = true; }
+            else if (product.sellerId && product.sellerId === currentUser.uid) { btn.textContent = 'This is your listing'; btn.disabled = true; }
+
+            // Gallery
+            images = [...(product.imageUrls || []), product.imageUrl].filter(validImg);
+            images = [...new Set(images)];
+            selectImage(0);
+            $('thumbs').innerHTML = images.length > 1
+                ? images.map((u, i) => `<button data-i="${i}" class="${i === 0 ? 'on' : ''}" aria-label="Show image ${i + 1}"><img src="${esc(u)}" alt=""></button>`).join('')
+                : '';
+        }
+
+        function selectImage(i) {
+            const box = $('mainImage');
+            if (images[i]) { box.innerHTML = `<img src="${esc(images[i])}" alt="${esc(title(product))}">`; }
+            else box.textContent = '🛍️';
+            document.querySelectorAll('#thumbs button').forEach((b, n) => b.classList.toggle('on', n === i));
+        }
+        $('thumbs').onclick = e => { const b = e.target.closest('button'); if (b) selectImage(+b.dataset.i); };
+
+        // ---------- Seller ----------
+        const UNIVERSITIES = {
+            'university-of-ghana': 'University of Ghana',
+            'knust': 'Kwame Nkrumah University of Science and Technology',
+            'university-of-cape-coast': 'University of Cape Coast',
+            'university-of-education': 'University of Education, Winneba',
+            'ashesi-university': 'Ashesi University',
+            'central-university': 'Central University',
+            'presbyterian-university': 'Presbyterian University',
+            'valley-view-university': 'Valley View University',
+            'methodist-university': 'Methodist University',
+            'other': 'Other University'
+        };
+        async function universityName(value) {
+            try {
+                if (window.universityService) return await window.universityService.getUniversityName(value);
+            } catch (e) { console.error('Error getting university name:', e); }
+            return UNIVERSITIES[value] || value || 'University not specified';
+        }
+
+        function setSeller(name, uni, contact, since) {
+            $('sellerName').textContent = name || 'Unknown seller';
+            $('sellerAvatar').textContent = (name || '?').trim().charAt(0).toUpperCase();
+            $('sellerUniversity').textContent = uni;
+            const phone = (contact || '').replace(/[^\d+]/g, '');
+            $('contactInfo').innerHTML = contact
+                ? (phone.length >= 7 ? `<a href="tel:${esc(phone)}">${esc(contact)}</a>` : esc(contact))
+                : 'Contact info not available';
+            $('memberBox').hidden = !since;
+            $('memberSince').textContent = since || '';
+        }
+
+        async function loadSeller() {
+            try {
+                if (!product.sellerId) return setSeller(product.sellerName, 'University not specified', '');
+                const snap = await getDocs(query(collection(db, 'users'), where('uid', '==', product.sellerId)));
+                if (snap.empty) return setSeller(product.sellerName, await universityName(product.university), product.contactInfo);
+
+                const s = snap.docs[0].data();
+                const uni = await universityName(s.university);
+                const joined = s.createdAt?.toDate ? s.createdAt.toDate().getFullYear() : '';
+                setSeller(s.fullName || product.sellerName, uni, s.phone, joined);
+                // Keep seller details on the product for the order
+                product.sellerName = s.fullName || product.sellerName;
+                product.sellerEmail = s.email || product.sellerEmail;
+            } catch (error) {
+                console.error('Error loading seller profile:', error);
+                setSeller(product.sellerName, await universityName(product.university), product.contactInfo);
+            }
+        }
+
+        // ---------- Similar products ----------
+        async function loadSimilar() {
+            try {
+                const snap = await getDocs(query(collection(db, 'items'),
+                    where('category', '==', product.category), where('isAvailable', '==', true), where('isSold', '==', false)));
+                const list = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p.id !== product.id).slice(0, 4);
+                if (!list.length) return;
+                $('similarBox').hidden = false;
+                $('similarProducts').innerHTML = list.map(p => {
+                    const img = [...(p.imageUrls || []), p.imageUrl].find(validImg);
+                    return `<a class="card" href="product-details.html?id=${encodeURIComponent(p.id)}">
+          <div class="pic">${img ? `<img src="${esc(img)}" alt="${esc(title(p))}" loading="lazy">` : '🛍️'}</div>
+          <div class="body"><h3>${esc(title(p))}</h3>
+          <div class="meta"><b>${esc(money(p.price))}</b><span>${esc(p.location || '')}</span></div></div></a>`;
+                }).join('');
+            } catch (error) { console.error('Error loading similar products:', error); }
+        }
+
+        // ---------- Order ----------
+        const dialog = $('orderDialog');
+        const updateTotal = () => {
+            const q = Math.min(10, Math.max(1, parseInt($('quantity').value) || 1));
+            $('oTotal').textContent = money((product?.price || 0) * q);
+        };
+        $('quantity').oninput = updateTotal;
+        $('cancelOrder').onclick = () => dialog.close();
+
+        $('orderBtn').onclick = () => {
+            if (!currentUser || !product) return;
+            $('oTitle').textContent = title(product);
+            $('oPrice').textContent = money(product.price);
+            $('quantity').value = 1;
+            $('orderError').classList.remove('show');
+            $('orderForm').hidden = false; $('orderDone').hidden = true;
+            updateTotal();
+            dialog.showModal();
+        };
+
+        $('orderForm').onsubmit = async e => {
+            e.preventDefault();
+            const btn = $('confirmOrder'), cancel = $('cancelOrder');
+            $('orderError').classList.remove('show');
+            btn.innerHTML = '<span class="spin"></span>Processing...';
+            btn.disabled = cancel.disabled = true;
+
+            try {
+                // Buyer contact details from their profile
+                const userSnap = await getDocs(query(collection(db, 'users'), where('uid', '==', currentUser.uid)));
+                const profile = userSnap.empty ? {} : userSnap.docs[0].data();
+
+                const quantity = Math.min(10, Math.max(1, parseInt($('quantity').value) || 1));
+                const orderData = {
+                    productId: product.id,
+                    productTitle: title(product),
+                    productPrice: product.price,
+                    quantity,
+                    totalPrice: product.price * quantity,
+                    sellerId: product.sellerId,
+                    sellerName: product.sellerName || $('sellerName').textContent || 'Unknown Seller',
+                    buyerId: currentUser.uid,
+                    buyerName: currentUser.displayName || 'Buyer',
+                    buyerContact: profile.phone || '',
+                    buyerLocation: profile.university || '',
+                    status: 'pending',
+                    createdAt: new Date(),
+                    updatedAt: new Date()
+                };
+
+                const ref = await addDoc(collection(db, 'orders'), orderData);
+                orderData.id = ref.id;
+
+                // Notify the seller (the order still succeeds if this fails)
+                try {
+                    const res = await fetch('/api/send-fcm-notification', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ sellerUserId: product.sellerId, orderData })
+                    });
+                    if (!res.ok) console.log('FCM notification failed:', res.status, await res.text());
+                } catch (fcmError) {
+                    console.log('FCM notification skipped (backend not running):', fcmError.message);
+                }
+
+                $('doneText').textContent = `${orderData.productTitle} · ${money(orderData.totalPrice)}. The seller has been notified.`;
+                $('orderForm').hidden = true; $('orderDone').hidden = false;
+                setTimeout(() => location.href = 'buyer-orders.html', 2500);
+            } catch (error) {
+                console.error('Error placing order:', error);
+                $('orderError').textContent = 'Error placing order. Please try again.';
+                $('orderError').classList.add('show');
+                btn.textContent = 'Place order';
+                btn.disabled = cancel.disabled = false;
+            }
+        };
+    </script>
+    
+</body>
+
+</html>

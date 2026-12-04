@@ -1,248 +1,486 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Details - Unitrade</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Product Details - Unitrade Inc.</title>
     <link rel="icon" type="image/png" href="./images/app_logo.png">
-    <link rel="shortcut icon" type="image/png" href="./images/app_logo.png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <script src="js/unified-notification-service.js"></script>
-    
+    <script src="js/university-service.js"></script>
+
     <!-- Firebase SDK for FCM -->
     <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-messaging-compat.js"></script>
     <script src="js/firebase-config-public.js"></script>
     <script src="js/firebase-init.js"></script>
-    
+
     <!-- FCM Service -->
     <script src="js/fcm-service.js"></script>
+
     <style>
-        .gradient-bg {
-            background: linear-gradient(135deg, rgba(0, 77, 64, 0.08) 0%, rgba(20, 184, 166, 0.1) 100%);
+        .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 34px 0 20px;
+            font-weight: 700;
+            color: var(--or-d)
         }
-        .glass-effect {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+
+        .back:hover {
+            text-decoration: underline
         }
-        .product-image {
+
+        .detail {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 28px;
+            align-items: start;
+            padding-bottom: 30px
+        }
+
+        @media(max-width:900px) {
+            .detail {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .gallery {
+            position: sticky;
+            top: 90px
+        }
+
+        @media(max-width:900px) {
+            .gallery {
+                position: static
+            }
+        }
+
+        .main-img {
+            aspect-ratio: 4/3;
+            border-radius: 32px;
+            background: var(--peach);
+            display: grid;
+            place-items: center;
+            font-size: 96px;
+            overflow: hidden;
+            border: 1px solid var(--line)
+        }
+
+        .main-img img {
             width: 100%;
-            height: 400px;
-            object-fit: cover;
-            border-radius: 12px;
+            height: 100%;
+            object-fit: cover
         }
-        .thumbnail {
-            width: 80px;
-            height: 80px;
-            object-fit: cover;
-            border-radius: 8px;
+
+        .thumbs {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            overflow-x: auto;
+            padding: 4px
+        }
+
+        .thumbs button {
+            flex: none;
+            width: 76px;
+            height: 76px;
+            padding: 0;
+            border-radius: 18px;
+            border: 3px solid transparent;
+            overflow: hidden;
             cursor: pointer;
-            border: 2px solid transparent;
-            transition: border-color 0.2s;
+            background: none;
+            opacity: .7
         }
-        .thumbnail.active {
-            border-color: #0d9488;
+
+        .thumbs button.on {
+            border-color: var(--or);
+            opacity: 1
+        }
+
+        .thumbs img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 32px;
+            padding: 30px
+        }
+
+        .panel+.panel {
+            margin-top: 18px
+        }
+
+        .title-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            align-items: flex-start
+        }
+
+        h1 {
+            font-size: clamp(28px, 4vw, 40px)
+        }
+
+        .badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: flex-end
+        }
+
+        .badge {
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 99px;
+            white-space: nowrap
+        }
+
+        .b-urgent {
+            background: var(--err-bg);
+            color: var(--err)
+        }
+
+        .b-neg {
+            background: #DCFCE7;
+            color: #166534
+        }
+
+        @media(prefers-color-scheme:dark) {
+            .b-neg {
+                background: #10301C;
+                color: #86EFAC
+            }
+        }
+
+        .price {
+            font-size: clamp(34px, 5vw, 48px);
+            font-weight: 800;
+            letter-spacing: -.04em;
+            color: var(--or-d);
+            margin: 14px 0 20px
+        }
+
+        .specs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            padding: 18px 0;
+            border-block: 1px solid var(--line);
+            margin-bottom: 20px
+        }
+
+        @media(max-width:520px) {
+            .specs {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        .specs span,
+        .k {
+            display: block;
+            color: var(--mute);
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        .specs p {
+            font-weight: 700
+        }
+
+        .panel h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            letter-spacing: -.02em
+        }
+
+        #productDescription {
+            color: var(--mute);
+            white-space: pre-line;
+            margin-bottom: 24px
+        }
+
+        .panel .btn {
+            width: 100%;
+            font-size: 17px;
+            padding: 16px
+        }
+
+        .btn:disabled {
+            cursor: not-allowed
+        }
+
+        .seller {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 6px 0 18px
+        }
+
+        .avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--or);
+            color: var(--on-or);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 22px;
+            flex: none
+        }
+
+        .seller p:first-child {
+            font-weight: 800;
+            font-size: 18px
+        }
+
+        .seller-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .seller-info p {
+            font-weight: 700;
+            word-break: break-word
+        }
+
+        .seller-info a {
+            color: var(--or-d)
+        }
+
+        .similar {
+            padding: 40px 0 80px
+        }
+
+        .similar h2 {
+            font-size: clamp(26px, 3.6vw, 38px);
+            margin-bottom: 22px
+        }
+
+        .similar .pic {
+            height: 150px
+        }
+
+        dialog {
+            border: 0;
+            border-radius: 30px;
+            padding: 28px;
+            width: calc(100% - 32px);
+            max-width: 430px;
+            background: var(--surface);
+            color: var(--ink);
+            box-shadow: var(--shadow)
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, .55)
+        }
+
+        dialog h2 {
+            font-size: 26px;
+            margin-bottom: 14px
+        }
+
+        .sum {
+            background: var(--bg);
+            border-radius: 18px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            display: grid;
+            gap: 4px
+        }
+
+        .sum div {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        .sum .total {
+            border-top: 1px solid var(--line);
+            padding-top: 8px;
+            margin-top: 4px;
+            font-weight: 800;
+            font-size: 18px
+        }
+
+        dialog label {
+            display: block;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px
+        }
+
+        .actions .btn {
+            flex: 1;
+            padding: 14px
+        }
+
+        .note {
+            font-size: 14px;
+            color: var(--mute);
+            margin-top: 14px
+        }
+
+        #orderError {
+            margin-top: 14px
+        }
+
+        .done {
+            text-align: center
+        }
+
+        .done .big {
+            font-size: 56px
         }
     </style>
+
 </head>
-<body class="gradient-bg min-h-screen">
-    <!-- Navigation -->
-    <nav class="bg-white/80 backdrop-blur-md shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex items-center">
-                    <img src="./images/app_logo.png" alt="Unitrade" class="h-10 w-10 mr-3">
-                    <span class="text-2xl font-bold text-teal-800">Unitrade</span>
-                </div>
-                
-                <!-- Desktop Navigation -->
-                <div class="hidden md:flex items-center space-x-4">
-                    <a href="buyer-dashboard.html" class="text-gray-600 hover:text-teal-600">
-                        <i class="fas fa-home mr-1"></i>
-                        Dashboard
-                    </a>
-                    <a href="profile-settings.html" class="text-gray-600 hover:text-teal-600">
-                        <i class="fas fa-user-cog mr-1"></i>
-                        Profile
-                    </a>
-                    <button onclick="logout()" class="text-gray-600 hover:text-teal-600">
-                        <i class="fas fa-sign-out-alt mr-1"></i>
-                        Logout
-                    </button>
-                </div>
-                
-                <!-- Mobile Menu Button -->
-                <div class="md:hidden">
-                    <button onclick="toggleMobileMenu()" class="text-gray-600 hover:text-teal-600">
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
-            
-            <!-- Mobile Menu -->
-            <div id="mobileMenu" class="md:hidden hidden border-t border-gray-200 py-4">
-                <div class="flex flex-col space-y-3">
-                    <!-- Main Navigation Items (2 most important) -->
-                    <a href="buyer-dashboard.html" class="text-gray-600 hover:text-teal-600 flex items-center">
-                        <i class="fas fa-home mr-3"></i> Dashboard
-                    </a>
-                    <a href="profile-settings.html" class="text-gray-600 hover:text-teal-600 flex items-center">
-                        <i class="fas fa-user-cog mr-3"></i> Profile
-                    </a>
-                    
-                    <button onclick="logout()" class="text-red-600 hover:text-red-800 flex items-center">
-                        <i class="fas fa-sign-out-alt mr-3"></i> Logout
-                    </button>
-                </div>
+
+<body>
+    <!-- navigation -->
+    <header class="top">
+        <div class="wrap">
+            <div class="nav">
+                <a href="buyer-dashboard.html" class="logo" aria-label="Dashboard | Buyer"><b>
+                        <img src="./images/app_logo.png" alt="">
+                    </b>unitrade <span style="color: var(--or);">inc.</span></a>
+                <nav class="links" id="links">
+                    <a href="buyer-dashboard.html">Dashboard</a>
+                    <a href="buyer-orders.html">My orders</a>
+                    <a href="profile-settings.html">Profile</a>
+                    <button id="logout" style="color:var(--err)">Logout</button>
+                </nav>
+                <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <div class="max-w-6xl mx-auto px-4 py-8">
-        <!-- Back Button -->
-        <div class="mb-6">
-            <button onclick="goBack()" class="flex items-center text-teal-600 hover:text-teal-700">
-                <i class="fas fa-arrow-left mr-2"></i>
-                Back to Dashboard
-            </button>
+
+    <main class="wrap">
+        <a href="buyer-dashboard.html" class="back">&larr; Back to dashboard</a>
+
+        <div class="state" id="loading"><span class="spin"></span>
+            <p style="margin-top:14px">Loading product...</p>
+        </div>
+        <div class="state" id="problem" hidden>
+            <div class="big">🔍</div>
+            <h3 id="problemTitle">Product not found</h3>
+            <p class="mute" id="problemText"></p><a href="buyer-dashboard.html" class="btn btn-or"
+                style="margin-top:18px">Browse products</a>
         </div>
 
-        <div class="grid lg:grid-cols-2 gap-8">
-            <!-- Product Images -->
-            <div class="glass-effect rounded-3xl p-6 shadow-xl">
-                <div class="mb-4">
-                    <img id="mainImage" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0xNzUgMTUwSDIyNVYyNTBIMTc1VjE1MFoiIGZpbGw9IiM5Q0EzQUYiLz4KPHBhdGggZD0iTTE3NSAxNzVIMjI1VjIwMEgxNzVWMTc1WiIgZmlsbD0iI0U1RTdFQiIvPgo8L3N2Zz4K" alt="Product" class="product-image">
-                </div>
-                <div id="thumbnailContainer" class="flex space-x-2 overflow-x-auto">
-                    <!-- Thumbnails will be populated here -->
-                </div>
-            </div>
-
-            <!-- Product Details -->
-            <div class="space-y-6">
-                <div class="glass-effect rounded-3xl p-6 shadow-xl">
-                    <div class="flex items-start justify-between mb-4">
-                        <h1 id="productName" class="text-2xl font-bold text-gray-900">Product Name</h1>
-                        <div class="flex items-center space-x-2">
-                            <span id="urgentBadge" class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded-full hidden">
-                                Urgent
-                            </span>
-                            <span id="negotiableBadge" class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full hidden">
-                                Negotiable
-                            </span>
-                        </div>
-                    </div>
-                    
-                    <div class="text-3xl font-bold text-teal-600 mb-4">
-                         <span id="productPrice">0.00</span>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-4 mb-6">
-                        <div>
-                            <span class="text-sm text-gray-500">Category</span>
-                            <p id="productCategory" class="font-medium">Electronics</p>
-                        </div>
-                        <div>
-                            <span class="text-sm text-gray-500">Condition</span>
-                            <p id="productCondition" class="font-medium">Good</p>
-                        </div>
-                        <div>
-                            <span class="text-sm text-gray-500">Location</span>
-                            <p id="productLocation" class="font-medium">University of Ghana</p>
-                        </div>
-                        <!-- <div>
-                            <span class="text-sm text-gray-500">Views</span>
-                            <p id="productViews" class="font-medium">0</p>
-                        </div> -->
-                    </div>
-
-                    <div class="mb-6">
-                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Description</h3>
-                        <p id="productDescription" class="text-gray-700 leading-relaxed">
-                            Product description will be loaded here...
-                        </p>
-                    </div>
-
-                    <div class="flex space-x-4">
-                        <button onclick="placeOrder()" class="flex-1 bg-teal-600 text-white py-3 px-6 rounded-xl hover:bg-teal-700 transition duration-200">
-                            <i class="fas fa-shopping-cart mr-2"></i>
-                            Place Order
-                        </button>
-                    </div>
+        <div id="view" hidden>
+            <div class="detail">
+                <div class="gallery">
+                    <div class="main-img" id="mainImage">🛍️</div>
+                    <div class="thumbs" id="thumbs"></div>
                 </div>
 
-                <!-- Seller Information -->
-                <div class="glass-effect rounded-3xl p-6 shadow-xl">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Seller Information</h3>
-                    <div class="flex items-center space-x-4">
-                        <img id="sellerAvatar" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjQiIGN5PSIyNCIgcj0iMjQiIGZpbGw9IiNGM0Y0RjYiLz4KPGNpcmNsZSBjeD0iMjQiIGN5PSIxOCIgcj0iOCIgZmlsbD0iIzlDQTNBRiIvPgo8cGF0aCBkPSJNMTIgMzZDMiA0MCAyIDQ0IDI0IDQ0UzQ2IDQwIDM2IDM2QzM2IDMwIDMwIDI0IDI0IDI0UzEyIDMwIDEyIDM2WiIgZmlsbD0iIzlDQTNBRiIvPgo8L3N2Zz4K" alt="Seller" class="w-12 h-12 rounded-full">
-                        <div>
-                            <p id="sellerName" class="font-medium text-gray-900"></p>
-                            <p id="sellerUniversity" class="text-sm text-gray-500"></p>
-                        </div>
-                    </div>
-                    <div class="mt-4 grid grid-cols-2 gap-4">
-                        <div>
-                            <span class="text-sm text-gray-500">Contact Info</span>
-                            <p id="contactInfo" class="font-medium"></p>
-                        </div>
-                        <div>
-                            <span class="text-sm text-gray-500">Member Since</span>
-                            <p id="memberSince" class="font-medium">2024</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Similar Products -->
-        <div class="mt-12">
-            <h2 class="text-2xl font-bold text-gray-900 mb-6">Similar Products</h2>
-            <div id="similarProducts" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Similar products will be loaded here -->
-            </div>
-        </div>
-    </div>
-
-    <!-- Contact Modal -->
-    <div id="contactModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
-        <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4">
-            <div class="flex justify-between items-center mb-6">
-                <h3 class="text-xl font-semibold text-gray-900">Contact Seller</h3>
-                <button onclick="closeContactModal()" class="text-gray-400 hover:text-gray-600">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            
-            <div class="space-y-4">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
-                    <textarea id="messageText" rows="4" 
-                              class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-                              placeholder="Hi! I'm interested in your item..."></textarea>
-                </div>
-                
-                <div class="flex space-x-4">
-                    <button onclick="closeContactModal()" class="flex-1 px-4 py-3 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50">
-                        Cancel
-                    </button>
-                    <button onclick="sendMessage()" class="flex-1 bg-teal-600 text-white py-3 px-4 rounded-xl hover:bg-teal-700">
-                        Send Message
-                    </button>
+                    <section class="panel">
+                        <div class="title-row">
+                            <h1 id="productName"></h1>
+                            <div class="badges"><span class="badge b-urgent" id="urgentBadge" hidden>Urgent</span><span
+                                    class="badge b-neg" id="negotiableBadge" hidden>Negotiable</span></div>
+                        </div>
+                        <div class="price" id="productPrice"></div>
+                        <div class="specs">
+                            <div><span>Category</span>
+                                <p id="productCategory"></p>
+                            </div>
+                            <div><span>Condition</span>
+                                <p id="productCondition"></p>
+                            </div>
+                            <div><span>Location</span>
+                                <p id="productLocation"></p>
+                            </div>
+                        </div>
+                        <h2>Description</h2>
+                        <p id="productDescription"></p>
+                        <button class="btn btn-or" id="orderBtn">Place order</button>
+                    </section>
+
+                    <section class="panel">
+                        <h2>Seller information</h2>
+                        <div class="seller">
+                            <div class="avatar" id="sellerAvatar">?</div>
+                            <div>
+                                <p id="sellerName"></p>
+                                <p class="mute" id="sellerUniversity" style="font-size:14px"></p>
+                            </div>
+                        </div>
+                        <div class="seller-info">
+                            <div><span class="k">Contact info</span>
+                                <p id="contactInfo"></p>
+                            </div>
+                            <div id="memberBox" hidden><span class="k">Member since</span>
+                                <p id="memberSince"></p>
+                            </div>
+                        </div>
+                    </section>
                 </div>
             </div>
+
+            <section class="similar" id="similarBox" hidden>
+                <h2>Similar products</h2>
+                <div class="grid" id="similarProducts"></div>
+            </section>
         </div>
-    </div>
+    </main>
+
+    <!-- Order dialog -->
+    <dialog id="orderDialog">
+        <form id="orderForm">
+            <h2>Place order</h2>
+            <div class="sum">
+                <div><span class="mute">Product</span><b id="oTitle"></b></div>
+                <div><span class="mute">Price</span><b id="oPrice"></b></div>
+                <div class="total"><span>Total</span><span id="oTotal"></span></div>
+            </div>
+            <label for="quantity">Quantity</label>
+            <input class="input" type="number" id="quantity" value="1" min="1" max="10" inputmode="numeric">
+            <p class="note">The seller will be notified of your order straight away.</p>
+            <div id="orderError" class="error" role="alert"></div>
+            <div class="actions">
+                <button type="button" class="btn btn-line" id="cancelOrder">Cancel</button>
+                <button type="submit" class="btn btn-or" id="confirmOrder">Place order</button>
+            </div>
+        </form>
+        <div class="done" id="orderDone" hidden>
+            <div class="big">🎉</div>
+            <h2>Order placed!</h2>
+            <p class="mute" id="doneText"></p>
+            <a href="buyer-orders.html" class="btn btn-or" style="margin-top:20px">View my orders</a>
+        </div>
+    </dialog>
 
     <!-- Firebase SDK -->
     <script type="module">
-        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
         import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
-        import { getFirestore, collection, query, where, getDocs, doc, getDoc, updateDoc, increment, addDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
-        
-        // Firebase configuration
+        import { getFirestore, collection, query, where, getDocs, doc, getDoc, addDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
         const firebaseConfig = {
             apiKey: "AIzaSyBzyKtEKbUMt66t9Sfk_onbOcJNic_t5oc",
             authDomain: "unitrade-d74e9.firebaseapp.com",
@@ -252,112 +490,94 @@
             appId: "1:619229942843:web:8eced8b46057a24b04f81e",
             measurementId: "G-6DPM2BCY97"
         };
+        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+        const auth = getAuth(app), db = getFirestore(app);
 
-        // Initialize Firebase
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const validImg = u => typeof u === 'string' && /^(data:|https?:|blob:)/.test(u) && !u.includes('placeholder_image');
+        const money = n => 'GHS ' + Number(n || 0).toFixed(2);
+        const title = p => p.title || p.name || 'Untitled item';
 
-        let currentUser = null;
-        let currentProduct = null;
+        let currentUser = null, product = null, images = [];
 
+        // ---------- Navigation ----------
+        $('burger').onclick = () => $('burger').setAttribute('aria-expanded', $('links').classList.toggle('open'));
+        $('logout').onclick = async () => {
+            if (!confirm('Are you sure you want to logout?')) return;
+            try { await signOut(auth); location.href = 'index.html'; }
+            catch (e) { console.error('Error signing out:', e); alert('Error signing out. Please try again.'); }
+        };
 
-        // Check authentication state
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                if (!user.emailVerified) {
-                    alert('Please verify your email before accessing the platform.');
-                    window.location.href = 'email-verification.html';
-                    return;
-                }
-                currentUser = user;
-                loadProductDetails();
-            } else {
-                window.location.href = 'buyer-login.html';
+        function problem(heading, text) {
+            $('loading').hidden = true; $('view').hidden = true; $('problem').hidden = false;
+            $('problemTitle').textContent = heading; $('problemText').textContent = text || '';
+        }
+
+        // ---------- Auth ----------
+        onAuthStateChanged(auth, user => {
+            if (!user) return location.href = 'buyer-login.html';
+            if (!user.emailVerified) {
+                alert('Please verify your email before accessing the platform.');
+                return location.href = 'email-verification.html';
             }
+            currentUser = user;
+            loadProduct();
         });
 
-        // Load product details from URL parameter
-        async function loadProductDetails() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const productId = urlParams.get('id');
-            
-            console.log('Loading product details for ID:', productId);
-            
-            if (!productId) {
-                console.log('No product ID found in URL');
-                alert('Product not found');
-                window.location.href = 'buyer-dashboard.html';
-                return;
-            }
-
+        // ---------- Product ----------
+        async function loadProduct() {
+            const id = new URLSearchParams(location.search).get('id');
+            if (!id) return problem('Product not found', 'This link is missing a product.');
             try {
-                console.log('Fetching product from Firestore...');
-                const productDoc = await getDoc(doc(db, 'items', productId));
-                
-                if (!productDoc.exists()) {
-                    console.log('Product document does not exist');
-                    alert('Product not found');
-                    window.location.href = 'buyer-dashboard.html';
-                    return;
-                }
-
-                currentProduct = productDoc.data();
-                currentProduct.id = productDoc.id;
-                console.log('Product loaded successfully:', currentProduct);
-                
-                await displayProductDetails();
-                await loadSellerProfile(); // Ensure seller profile is loaded
-                loadSimilarProducts();
-                
-                // Increment view count (skip if permission denied)
-                // try {
-                //     console.log('Incrementing view count...');
-                //     await updateDoc(doc(db, 'items', productId), {
-                //         views: increment(1)
-                //     });
-                //     console.log('View count incremented');
-                // } catch (updateError) {
-                //     console.log('Could not update view count (permission denied):', updateError.message);
-                //     // Continue without updating view count
-                // }
-                
+                const snap = await getDoc(doc(db, 'items', id));
+                if (!snap.exists()) return problem('Product not found', 'It may have been removed by the seller.');
+                product = { id: snap.id, ...snap.data() };
+                showProduct();
+                await loadSeller();
+                loadSimilar();
             } catch (error) {
                 console.error('Error loading product:', error);
-                console.error('Error details:', error.message, error.code);
-                alert('Error loading product details: ' + error.message);
+                problem('Something went wrong', 'Error loading product details: ' + error.message);
             }
         }
 
-        async function displayProductDetails() {
-            console.log('Displaying product details:', currentProduct);
-            
-            // Basic product info
-            document.getElementById('productName').textContent = currentProduct.title || currentProduct.name;
-            document.getElementById('productPrice').textContent = 'GHS ' + currentProduct.price.toFixed(2);
-            document.getElementById('productCategory').textContent = currentProduct.category;
-            document.getElementById('productCondition').textContent = currentProduct.condition || 'Good';
-            document.getElementById('productLocation').textContent = currentProduct.location || 'Location not specified';
-            // document.getElementById('productViews').textContent = currentProduct.views || 0;
-            document.getElementById('productDescription').textContent = currentProduct.description;
+        function showProduct() {
+            $('loading').hidden = true; $('view').hidden = false;
+            document.title = title(product) + ' - Unitrade';
+            $('productName').textContent = title(product);
+            $('productPrice').textContent = money(product.price);
+            $('productCategory').textContent = product.category || 'Uncategorized';
+            $('productCondition').textContent = product.condition || 'Good';
+            $('productLocation').textContent = product.location || 'Not specified';
+            $('productDescription').textContent = product.description || 'No description provided.';
+            $('urgentBadge').hidden = !product.urgent;
+            $('negotiableBadge').hidden = !product.negotiable;
 
-            // Badges
-            if (currentProduct.urgent) {
-                document.getElementById('urgentBadge').classList.remove('hidden');
-            }
-            if (currentProduct.negotiable) {
-                document.getElementById('negotiableBadge').classList.remove('hidden');
-            }
+            // Order button state
+            const btn = $('orderBtn');
+            if (product.isSold) { btn.textContent = 'Sold'; btn.disabled = true; }
+            else if (product.sellerId && product.sellerId === currentUser.uid) { btn.textContent = 'This is your listing'; btn.disabled = true; }
 
-            // Load seller profile information
-            await loadSellerProfile();
-
-            // Images
-            displayProductImages();
+            // Gallery
+            images = [...(product.imageUrls || []), product.imageUrl].filter(validImg);
+            images = [...new Set(images)];
+            selectImage(0);
+            $('thumbs').innerHTML = images.length > 1
+                ? images.map((u, i) => `<button data-i="${i}" class="${i === 0 ? 'on' : ''}" aria-label="Show image ${i + 1}"><img src="${esc(u)}" alt=""></button>`).join('')
+                : '';
         }
 
-        // University mapping for display names
-        const universityNames = {
+        function selectImage(i) {
+            const box = $('mainImage');
+            if (images[i]) { box.innerHTML = `<img src="${esc(images[i])}" alt="${esc(title(product))}">`; }
+            else box.textContent = '🛍️';
+            document.querySelectorAll('#thumbs button').forEach((b, n) => b.classList.toggle('on', n === i));
+        }
+        $('thumbs').onclick = e => { const b = e.target.closest('button'); if (b) selectImage(+b.dataset.i); };
+
+        // ---------- Seller ----------
+        const UNIVERSITIES = {
             'university-of-ghana': 'University of Ghana',
             'knust': 'Kwame Nkrumah University of Science and Technology',
             'university-of-cape-coast': 'University of Cape Coast',
@@ -369,510 +589,140 @@
             'methodist-university': 'Methodist University',
             'other': 'Other University'
         };
-
-        // Load seller profile information from users collection
-        async function loadSellerProfile() {
+        async function universityName(value) {
             try {
-                console.log('Loading seller profile for sellerId:', currentProduct.sellerId);
-                
-                if (!currentProduct.sellerId) {
-                    console.log('No sellerId found in product data');
-                    document.getElementById('sellerName').textContent = 'Unknown Seller';
-                    document.getElementById('sellerUniversity').textContent = 'University not specified';
-                    document.getElementById('contactInfo').textContent = 'Contact info not available';
-                    return;
-                }
+                if (window.universityService) return await window.universityService.getUniversityName(value);
+            } catch (e) { console.error('Error getting university name:', e); }
+            return UNIVERSITIES[value] || value || 'University not specified';
+        }
 
-                const usersRef = collection(db, 'users');
-                const q = query(usersRef, where('uid', '==', currentProduct.sellerId));
-                const querySnapshot = await getDocs(q);
-                
-                if (!querySnapshot.empty) {
-                    const sellerProfile = querySnapshot.docs[0].data();
-                    console.log('Seller profile loaded:', sellerProfile);
-                    console.log('Seller phone:', sellerProfile.phone);
-                    console.log('Seller university:', sellerProfile.university);
-                    console.log('Seller fullName:', sellerProfile.fullName);
-                    
-                    // Get display name for university
-                    const universityDisplayName = universityNames[sellerProfile.university] || sellerProfile.university || 'University not specified';
-                    
-                    // Update seller information with profile data
-                    document.getElementById('sellerName').textContent = sellerProfile.fullName || currentProduct.sellerName || 'Unknown Seller';
-                    document.getElementById('sellerUniversity').textContent = universityDisplayName;
-                    document.getElementById('contactInfo').textContent = sellerProfile.phone || 'Contact info not available';
-                    
-                    // Update currentProduct with seller profile data for contact seller functionality
-                    currentProduct.sellerName = sellerProfile.fullName || currentProduct.sellerName;
-                    currentProduct.sellerEmail = sellerProfile.email || currentProduct.sellerEmail;
-                    currentProduct.university = universityDisplayName;
-                    
-                } else {
-                    console.log('No seller profile found, using product data');
-                    // Fallback to product data if seller profile not found
-                    document.getElementById('sellerName').textContent = currentProduct.sellerName || 'Unknown Seller';
-                    document.getElementById('sellerUniversity').textContent = currentProduct.university || 'University not specified';
-                    document.getElementById('contactInfo').textContent = currentProduct.contactInfo || 'Contact info not available';
-                }
+        function setSeller(name, uni, contact, since) {
+            $('sellerName').textContent = name || 'Unknown seller';
+            $('sellerAvatar').textContent = (name || '?').trim().charAt(0).toUpperCase();
+            $('sellerUniversity').textContent = uni;
+            const phone = (contact || '').replace(/[^\d+]/g, '');
+            $('contactInfo').innerHTML = contact
+                ? (phone.length >= 7 ? `<a href="tel:${esc(phone)}">${esc(contact)}</a>` : esc(contact))
+                : 'Contact info not available';
+            $('memberBox').hidden = !since;
+            $('memberSince').textContent = since || '';
+        }
+
+        async function loadSeller() {
+            try {
+                if (!product.sellerId) return setSeller(product.sellerName, 'University not specified', '');
+                const snap = await getDocs(query(collection(db, 'users'), where('uid', '==', product.sellerId)));
+                if (snap.empty) return setSeller(product.sellerName, await universityName(product.university), product.contactInfo);
+
+                const s = snap.docs[0].data();
+                const uni = await universityName(s.university);
+                const joined = s.createdAt?.toDate ? s.createdAt.toDate().getFullYear() : '';
+                setSeller(s.fullName || product.sellerName, uni, s.phone, joined);
+                // Keep seller details on the product for the order
+                product.sellerName = s.fullName || product.sellerName;
+                product.sellerEmail = s.email || product.sellerEmail;
             } catch (error) {
                 console.error('Error loading seller profile:', error);
-                // Fallback to product data on error
-                document.getElementById('sellerName').textContent = currentProduct.sellerName || 'Unknown Seller';
-                document.getElementById('sellerUniversity').textContent = currentProduct.university || 'University not specified';
-                document.getElementById('contactInfo').textContent = currentProduct.contactInfo || 'Contact info not available';
+                setSeller(product.sellerName, await universityName(product.university), product.contactInfo);
             }
         }
 
-        function displayProductImages() {
-            const mainImage = document.getElementById('mainImage');
-            const thumbnailContainer = document.getElementById('thumbnailContainer');
-            
-            // Clear existing thumbnails
-            thumbnailContainer.innerHTML = '';
-            
-            console.log('Product imageUrls:', currentProduct.imageUrls);
-            
-            if (currentProduct.imageUrls && currentProduct.imageUrls.length > 0) {
-                // Check if we have valid images (base64, http, or blob)
-                const hasValidImages = currentProduct.imageUrls.some(url => 
-                    url.startsWith('data:') || url.startsWith('http') || url.startsWith('blob:')
-                );
-                
-                if (hasValidImages) {
-                    // Use valid images
-                    const firstValidImage = currentProduct.imageUrls.find(url => 
-                        url.startsWith('data:') || url.startsWith('http') || url.startsWith('blob:')
-                    );
-                    mainImage.src = firstValidImage;
-                    mainImage.alt = currentProduct.title || currentProduct.name;
-                    
-                    currentProduct.imageUrls.forEach((image, index) => {
-                        if (image.startsWith('data:') || image.startsWith('http') || image.startsWith('blob:')) {
-                            const thumbnail = document.createElement('img');
-                            thumbnail.src = image;
-                            thumbnail.alt = currentProduct.title || currentProduct.name;
-                            thumbnail.className = `thumbnail ${index === 0 ? 'active' : ''}`;
-                            thumbnail.onclick = () => selectImage(index);
-                            thumbnailContainer.appendChild(thumbnail);
-                        }
-                    });
-                } else {
-                    // No valid images, show placeholder
-                    console.log('No valid images found, showing placeholder');
-                    showPlaceholderImage();
-                }
-            } else {
-                // No images at all
-                console.log('No images found, showing placeholder');
-                showPlaceholderImage();
-            }
-        }
-
-        function showPlaceholderImage() {
-            const mainImage = document.getElementById('mainImage');
-            const thumbnailContainer = document.getElementById('thumbnailContainer');
-            
-            mainImage.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0xNzUgMTUwSDIyNVYyNTBIMTc1VjE1MFoiIGZpbGw9IiM5Q0EzQUYiLz4KPHBhdGggZD0iTTE3NSAxNzVIMjI1VjIwMEgxNzVWMTc1WiIgZmlsbD0iI0U1RTdFQiIvPgo8L3N2Zz4K';
-            mainImage.alt = 'No image available';
-            thumbnailContainer.innerHTML = '';
-        }
-
-        function selectImage(index) {
-            const mainImage = document.getElementById('mainImage');
-            const thumbnails = document.querySelectorAll('.thumbnail');
-            
-            mainImage.src = currentProduct.imageUrls[index];
-            
-            thumbnails.forEach((thumb, i) => {
-                thumb.classList.toggle('active', i === index);
-            });
-        }
-
-        async function loadSimilarProducts() {
+        // ---------- Similar products ----------
+        async function loadSimilar() {
             try {
-                const productsRef = collection(db, 'items');
-                const q = query(productsRef, 
-                    where('category', '==', currentProduct.category),
-                    where('isAvailable', '==', true),
-                    where('isSold', '==', false)
-                );
-                const querySnapshot = await getDocs(q);
-                
-                const similarProducts = querySnapshot.docs
-                    .map(doc => ({ id: doc.id, ...doc.data() }))
-                    .filter(product => product.id !== currentProduct.id)
-                    .slice(0, 4);
-                
-                displaySimilarProducts(similarProducts);
-            } catch (error) {
-                console.error('Error loading similar products:', error);
-            }
+                const snap = await getDocs(query(collection(db, 'items'),
+                    where('category', '==', product.category), where('isAvailable', '==', true), where('isSold', '==', false)));
+                const list = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p.id !== product.id).slice(0, 4);
+                if (!list.length) return;
+                $('similarBox').hidden = false;
+                $('similarProducts').innerHTML = list.map(p => {
+                    const img = [...(p.imageUrls || []), p.imageUrl].find(validImg);
+                    return `<a class="card" href="product-details.html?id=${encodeURIComponent(p.id)}">
+          <div class="pic">${img ? `<img src="${esc(img)}" alt="${esc(title(p))}" loading="lazy">` : '🛍️'}</div>
+          <div class="body"><h3>${esc(title(p))}</h3>
+          <div class="meta"><b>${esc(money(p.price))}</b><span>${esc(p.location || '')}</span></div></div></a>`;
+                }).join('');
+            } catch (error) { console.error('Error loading similar products:', error); }
         }
 
-        function displaySimilarProducts(products) {
-            const container = document.getElementById('similarProducts');
-            container.innerHTML = '';
-            
-            products.forEach(product => {
-                const productCard = document.createElement('div');
-                productCard.className = 'glass-effect rounded-2xl p-4 shadow-lg hover:shadow-xl transition duration-200 cursor-pointer';
-                productCard.onclick = () => window.location.href = `product-details.html?id=${product.id}`;
-                
-                // Check if we have real images or just placeholders
-                let imageHtml = '';
-                if (product.imageUrls && product.imageUrls.length > 0) {
-                    const hasRealImages = product.imageUrls.some(url => 
-                        !url.includes('placeholder_image') && 
-                        (url.startsWith('http') || url.startsWith('data:') || url.startsWith('blob:'))
-                    );
-                    
-                    if (hasRealImages) {
-                        // Use first real image
-                        const firstRealImage = product.imageUrls.find(url => 
-                            !url.includes('placeholder_image') && 
-                            (url.startsWith('http') || url.startsWith('data:') || url.startsWith('blob:'))
-                        );
-                        imageHtml = `<img src="${firstRealImage}" alt="${product.title || product.name}" class="w-full h-32 object-cover rounded-lg mb-3">`;
-                    } else {
-                        // All images are placeholders, show placeholder
-                        imageHtml = `<img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0xNzUgMTUwSDIyNVYyNTBIMTc1VjE1MFoiIGZpbGw9IiM5Q0EzQUYiLz4KPHBhdGggZD0iTTE3NSAxNzVIMjI1VjIwMEgxNzVWMTc1WiIgZmlsbD0iI0U1RTdFQiIvPgo8L3N2Zz4K" alt="${product.title || product.name}" class="w-full h-32 object-cover rounded-lg mb-3">`;
-                    }
-                } else {
-                    // No images, show placeholder
-                    imageHtml = `<img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0xNzUgMTUwSDIyNVYyNTBIMTc1VjE1MFoiIGZpbGw9IiM5Q0EzQUYiLz4KPHBhdGggZD0iTTE3NSAxNzVIMjI1VjIwMEgxNzVWMTc1WiIgZmlsbD0iI0U1RTdFQiIvPgo8L3N2Zz4K" alt="${product.title || product.name}" class="w-full h-32 object-cover rounded-lg mb-3">`;
-                }
-                
-                productCard.innerHTML = `
-                    ${imageHtml}
-                    <h4 class="font-semibold text-gray-900 truncate">${product.title || product.name}</h4>
-                    <p class="text-teal-600 font-bold">GHS ${product.price.toFixed(2)}</p>
-                    <p class="text-sm text-gray-500">${product.location}</p>
-                `;
-                
-                container.appendChild(productCard);
-            });
-        }
+        // ---------- Order ----------
+        const dialog = $('orderDialog');
+        const updateTotal = () => {
+            const q = Math.min(10, Math.max(1, parseInt($('quantity').value) || 1));
+            $('oTotal').textContent = money((product?.price || 0) * q);
+        };
+        $('quantity').oninput = updateTotal;
+        $('cancelOrder').onclick = () => dialog.close();
 
-        window.placeOrder = function() {
-            console.log('placeOrder function called');
-            console.log('Current user:', currentUser);
-            console.log('Current product:', currentProduct);
-            
-            if (!currentUser) {
-                alert('Please log in to place an order');
-                return;
-            }
-            
-            if (!currentProduct) {
-                alert('Product not loaded');
-                return;
-            }
-            
-            // Show loading on main button
-            const mainOrderButton = document.querySelector('button[onclick="placeOrder()"]');
-            let originalMainButtonText = '';
-            if (mainOrderButton) {
-                originalMainButtonText = mainOrderButton.innerHTML;
-                mainOrderButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Opening Order Form...';
-                mainOrderButton.disabled = true;
-            }
-            
-            console.log('Showing order modal...');
-            // Show order confirmation modal
-            showOrderModal();
-            
-            // Reset main button after a short delay
-            setTimeout(() => {
-                if (mainOrderButton && originalMainButtonText) {
-                    mainOrderButton.innerHTML = originalMainButtonText;
-                    mainOrderButton.disabled = false;
-                }
-            }, 1000);
-        }
-        
-        function showOrderModal() {
-            const modal = document.createElement('div');
-            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
-            modal.innerHTML = `
-                <div class="bg-white rounded-xl p-6 max-w-md w-full mx-4">
-                    <h3 class="text-xl font-semibold mb-4">📦 Place Order</h3>
-                    
-                    <div class="mb-4">
-                        <p class="text-gray-600 mb-2">Product: <strong>${currentProduct.title || currentProduct.name}</strong></p>
-                        <p class="text-gray-600 mb-2">Price: <strong>GHS ${currentProduct.price}</strong></p>
-                    </div>
-                    
-                    <div class="mb-4">
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Quantity</label>
-                        <input type="number" id="quantity" value="1" min="1" max="10" 
-                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    </div>
-                    
-                    <div class="bg-green-50 border border-green-200 rounded-lg p-3 mb-4">
-                        <div class="flex items-center">
-                            <i class="fab fa-whatsapp text-green-500 text-lg mr-2"></i>
-                            <span class="text-sm text-green-700">
-                                <strong>The seller will receive your order soon </strong> 
-                            </span>
-                        </div>
-                    </div>
-                    
-                    <div class="flex space-x-3">
-                        <button onclick="confirmOrder()" class="flex-1 bg-teal-600 text-white py-2 px-4 rounded-lg hover:bg-teal-700">
-                            <i class="fas fa-shopping-cart mr-2"></i>
-                            Place Order
-                        </button>
-                        <button onclick="closeOrderModal()" class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400">
-                            Cancel
-                        </button>
-                    </div>
-                </div>
-            `;
-            document.body.appendChild(modal);
-        }
-        
-        function closeOrderModal() {
-            const modal = document.querySelector('.fixed.inset-0');
-            if (modal) {
-                modal.remove();
-            }
-        }
-        
-        // Make functions globally accessible
-        window.closeOrderModal = closeOrderModal;
-        
-        
-        async function confirmOrder() {
-            console.log('confirmOrder function called');
-            console.log('Current user:', currentUser);
-            console.log('Current product:', currentProduct);
-            
-            // Show loading spinner
-            console.log('🔍 Looking for order button...');
-            const orderButton = document.querySelector('button[onclick="confirmOrder()"]');
-            console.log('🔍 Order button found:', orderButton);
-            
-            let originalButtonText = '';
-            if (orderButton) {
-                originalButtonText = orderButton.innerHTML;
-                orderButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Processing Order...';
-                orderButton.disabled = true;
-                console.log('✅ Order button found and spinner applied');
-            } else {
-                console.log('⚠️ Order button not found, continuing without spinner');
-                console.log('🔍 Available buttons:', document.querySelectorAll('button'));
-            }
-            
-            // Disable the modal close button during processing
-            const closeButton = document.querySelector('button[onclick="closeOrderModal()"]');
-            if (closeButton) {
-                closeButton.disabled = true;
-                console.log('✅ Close button found and disabled');
-            } else {
-                console.log('⚠️ Close button not found');
-            }
-            
+        $('orderBtn').onclick = () => {
+            if (!currentUser || !product) return;
+            $('oTitle').textContent = title(product);
+            $('oPrice').textContent = money(product.price);
+            $('quantity').value = 1;
+            $('orderError').classList.remove('show');
+            $('orderForm').hidden = false; $('orderDone').hidden = true;
+            updateTotal();
+            dialog.showModal();
+        };
+
+        $('orderForm').onsubmit = async e => {
+            e.preventDefault();
+            const btn = $('confirmOrder'), cancel = $('cancelOrder');
+            $('orderError').classList.remove('show');
+            btn.innerHTML = '<span class="spin"></span>Processing...';
+            btn.disabled = cancel.disabled = true;
+
             try {
-                if (!currentProduct) {
-                    alert('Product not loaded');
-                    return;
-                }
-                
-                if (!currentUser) {
-                    alert('User not authenticated');
-                    return;
-                }
-                
-                // Get buyer contact info from user profile
-                const userQuery = query(collection(db, 'users'), where('uid', '==', currentUser.uid));
-                const userSnapshot = await getDocs(userQuery);
-                let buyerContact = '';
-                let buyerLocation = '';
-                
-                if (!userSnapshot.empty) {
-                    const userData = userSnapshot.docs[0].data();
-                    buyerContact = userData.phone || '';
-                    buyerLocation = userData.university || '';
-                }
-                
-                // Ensure seller name is available
-                let sellerName = currentProduct.sellerName;
-                if (!sellerName) {
-                    // Try to get seller name from DOM or use fallback
-                    const sellerNameElement = document.getElementById('sellerName');
-                    sellerName = sellerNameElement ? sellerNameElement.textContent : 'Unknown Seller';
-                }
+                // Buyer contact details from their profile
+                const userSnap = await getDocs(query(collection(db, 'users'), where('uid', '==', currentUser.uid)));
+                const profile = userSnap.empty ? {} : userSnap.docs[0].data();
 
-                // Get quantity from order form
-                const quantity = parseInt(document.getElementById('quantity').value) || 1;
-                const totalPrice = currentProduct.price * quantity;
-
-                // Create order data with unique ID
+                const quantity = Math.min(10, Math.max(1, parseInt($('quantity').value) || 1));
                 const orderData = {
-                    productId: currentProduct.id,
-                    productTitle: currentProduct.title || currentProduct.name,
-                    productPrice: currentProduct.price,
-                    quantity: quantity,
-                    totalPrice: totalPrice,
-                    sellerId: currentProduct.sellerId,
-                    sellerName: sellerName,
+                    productId: product.id,
+                    productTitle: title(product),
+                    productPrice: product.price,
+                    quantity,
+                    totalPrice: product.price * quantity,
+                    sellerId: product.sellerId,
+                    sellerName: product.sellerName || $('sellerName').textContent || 'Unknown Seller',
                     buyerId: currentUser.uid,
                     buyerName: currentUser.displayName || 'Buyer',
-                    buyerContact: buyerContact,
-                    buyerLocation: buyerLocation,
+                    buyerContact: profile.phone || '',
+                    buyerLocation: profile.university || '',
                     status: 'pending',
                     createdAt: new Date(),
                     updatedAt: new Date()
                 };
-                
-                // Save order to Firebase
-                console.log('💾 Saving order to Firebase...');
-                const docRef = await addDoc(collection(db, 'orders'), orderData);
-                console.log('✅ Order created with ID:', docRef.id);
-                
-                // Update order data with the generated ID
-                orderData.id = docRef.id;
-                console.log('📋 Order data updated with ID:', orderData.id);
-                
-                // Send notification to seller
-                console.log('📤 Starting notification process...');
-                
-                // Send FCM notification to seller
+
+                const ref = await addDoc(collection(db, 'orders'), orderData);
+                orderData.id = ref.id;
+
+                // Notify the seller (the order still succeeds if this fails)
                 try {
-                    console.log('📱 Sending FCM notification to seller...');
-                    console.log('📱 Seller ID:', currentProduct.sellerId);
-                    console.log('📱 Order data:', orderData);
-                    
-                    // Try backend first
-                    const fcmResponse = await fetch('/api/send-fcm-notification', {
+                    const res = await fetch('/api/send-fcm-notification', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            sellerUserId: currentProduct.sellerId,
-                            orderData: orderData
-                        })
+                        body: JSON.stringify({ sellerUserId: product.sellerId, orderData })
                     });
-                    
-                    console.log('📱 FCM Response status:', fcmResponse.status);
-                    console.log('📱 FCM Response ok:', fcmResponse.ok);
-                    
-                    if (fcmResponse.ok) {
-                        const fcmResult = await fcmResponse.json();
-                        console.log('✅ FCM notification sent successfully:', fcmResult);
-                    } else {
-                        const errorText = await fcmResponse.text();
-                        console.log('⚠️ FCM notification failed:', fcmResponse.status, errorText);
-                        console.log('💡 Backend not running - FCM notifications disabled');
-                    }
+                    if (!res.ok) console.log('FCM notification failed:', res.status, await res.text());
                 } catch (fcmError) {
-                    console.error('❌ FCM notification error:', fcmError);
-                    console.error('❌ FCM error details:', fcmError.message);
-                    console.log('💡 Backend not running - FCM notifications disabled');
-                    // Don't fail the order if FCM fails
+                    console.log('FCM notification skipped (backend not running):', fcmError.message);
                 }
-                
-                // FCM notifications are handled by the unified notification service
-                
-                // FCM notifications are handled by the unified notification service
-                console.log('✅ Notifications handled by FCM system');
-                
-                console.log('🎯 Notification process completed, proceeding to order completion...');
-                
-                // Close modal
-                console.log('🚪 Closing order modal...');
-                closeOrderModal();
-                
-                // Show success message and redirect to orders
-                console.log('🎉 Order completed successfully! Showing success message...');
-                alert(`🎉 Order placed successfully!\n\n📦 Product: ${orderData.productTitle}\n💰 Total: GHS ${orderData.totalPrice}\n🔔 Notification sent to seller!\n\nYou can view your orders in "My Orders" section.`);
-                
-                console.log('🔄 Redirecting to buyer orders page...');
-                window.location.href = 'buyer-orders.html';
-                
+
+                $('doneText').textContent = `${orderData.productTitle} · ${money(orderData.totalPrice)}. The seller has been notified.`;
+                $('orderForm').hidden = true; $('orderDone').hidden = false;
+                setTimeout(() => location.href = 'buyer-orders.html', 2500);
             } catch (error) {
-                console.error('❌ Error placing order:', error);
-                console.error('❌ Error details:', {
-                    message: error.message,
-                    stack: error.stack,
-                    name: error.name
-                });
-                alert('Error placing order. Please try again.');
-            } finally {
-                console.log('🔄 Resetting button states...');
-                // Reset button state
-                if (orderButton && originalButtonText) {
-                    orderButton.innerHTML = originalButtonText;
-                    orderButton.disabled = false;
-                }
-                if (closeButton) {
-                    closeButton.disabled = false;
-                }
-                console.log('✅ Button states reset');
+                console.error('Error placing order:', error);
+                $('orderError').textContent = 'Error placing order. Please try again.';
+                $('orderError').classList.add('show');
+                btn.textContent = 'Place order';
+                btn.disabled = cancel.disabled = false;
             }
-        }
-        
-        // Mobile menu toggle function
-        function toggleMobileMenu() {
-            const mobileMenu = document.getElementById('mobileMenu');
-            if (mobileMenu) {
-                mobileMenu.classList.toggle('hidden');
-            }
-        }
-
-        // Close mobile menu when clicking outside
-        document.addEventListener('click', function(event) {
-            const mobileMenu = document.getElementById('mobileMenu');
-            const menuButton = event.target.closest('button[onclick="toggleMobileMenu()"]');
-            
-            if (mobileMenu && !mobileMenu.contains(event.target) && !menuButton) {
-                mobileMenu.classList.add('hidden');
-            }
-        });
-
-        // Make functions globally accessible
-        window.toggleMobileMenu = toggleMobileMenu;
-        window.confirmOrder = confirmOrder;
-
-        function closeContactModal() {
-            document.getElementById('contactModal').classList.add('hidden');
-            document.getElementById('contactModal').classList.remove('flex');
-        }
-
-        function sendMessage() {
-            const message = document.getElementById('messageText').value.trim();
-            
-            if (!message) {
-                alert('Please enter a message');
-                return;
-            }
-            
-            // In a real app, you'd send this to a messaging system
-            alert('Message sent! The seller will contact you soon.');
-            closeContactModal();
-        }
-
-        function addToFavorites() {
-            // In a real app, you'd add to user's favorites
-            alert('Added to favorites!');
-        }
-
-        window.goBack = function() {
-            window.location.href = 'buyer-dashboard.html';
-        }
-
-        // Logout function
-        window.logout = async function() {
-            if (confirm('Are you sure you want to logout?')) {
-                try {
-                    await signOut(auth);
-                    window.location.href = 'index.html';
-                } catch (error) {
-                    console.error('Error signing out:', error);
-                    alert('Error signing out. Please try again.');
-                }
-            }
-        }
-
+        };
     </script>
+
 </body>
+
 </html>

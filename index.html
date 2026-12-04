@@ -1,151 +1,1299 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unitrade - University Trading Platform</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Unitrade Inc. – Buy, sell and swap on campus</title>
+
+    <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="./images/app_logo.png">
-    <link rel="shortcut icon" type="image/png" href="./images/app_logo.png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        .gradient-bg {
-            background: linear-gradient(135deg, rgba(0, 77, 64, 0.08) 0%, rgba(20, 184, 166, 0.1) 100%);
-        }
-        .glass-effect {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+        rel="stylesheet">
+
 </head>
-<body class="gradient-bg min-h-screen">
-    <!-- Navigation -->
-    <nav class="bg-white/80 backdrop-blur-md shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex items-center">
-                    <img src="./images/app_logo.png" alt="Unitrade" class="h-10 w-10 mr-3">
-                    <span class="text-2xl font-bold text-teal-800">Unitrade</span>
-                </div>
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-4">
-                        <a href="index.html" class="text-teal-600 hover:text-teal-800 px-3 py-2 rounded-md text-sm font-medium">Home</a>
-                        <a href="buyer-login.html" class="text-gray-700 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium">Buyer Login</a>
-                        <a href="seller-login.html" class="text-gray-700 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium">Seller Login</a>
-                    </div>
+
+<style>
+    :root {
+        --bg: #FAF8F6;
+        --surface: #fff;
+        --ink: #17120E;
+        --muted: #6B625A;
+        --line: #EBE5DF;
+        --or: #F97316;
+        --or-d: #C2410C;
+        --peach: #FFE9D9;
+        --on-or: #1A0A00;
+        --ok: #16A34A;
+        --deep: #17120E;
+        --on-deep: #F6EFE9;
+        --shadow: 0 18px 40px rgba(23, 18, 14, .12);
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        color-scheme: light
+    }
+
+    @media(prefers-color-scheme:dark) {
+        :root:not([data-theme="light"]) {
+            --bg: #120E0B;
+            --surface: #1D1712;
+            --ink: #F6EFE9;
+            --muted: #A89D93;
+            --line: #33291F;
+            --peach: #3A2414;
+            --deep: #0A0705;
+            --shadow: 0 18px 40px rgba(0, 0, 0, .5);
+            color-scheme: dark
+        }
+    }
+
+    :root[data-theme="dark"] {
+        --bg: #120E0B;
+        --surface: #1D1712;
+        --ink: #F6EFE9;
+        --muted: #A89D93;
+        --line: #33291F;
+        --peach: #3A2414;
+        --deep: #0A0705;
+        --shadow: 0 18px 40px rgba(0, 0, 0, .5);
+        color-scheme: dark
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(90px + env(safe-area-inset-top, 0px))
+    }
+
+    * {
+        box-sizing: border-box
+    }
+
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 500 16px/1.6 'Plus Jakarta Sans', system-ui, sans-serif;
+        overflow-x: hidden
+    }
+
+    h1,
+    h2,
+    h3 {
+        margin: 0;
+        font-weight: 800;
+        letter-spacing: -.035em;
+        line-height: 1.02
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none
+    }
+
+    svg.i {
+        width: 1.2em;
+        height: 1.2em;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--or);
+        outline-offset: 3px
+    }
+
+    .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 22px
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        font: 700 16px 'Plus Jakarta Sans', sans-serif;
+        padding: 15px 28px;
+        border-radius: 99px;
+        border: 2px solid transparent;
+        cursor: pointer;
+        transition: transform .15s, background .15s, color .15s
+    }
+
+    .btn:active {
+        transform: scale(.96)
+    }
+
+    .btn-or {
+        background: var(--or);
+        color: var(--on-or)
+    }
+
+    .btn-or:hover {
+        background: var(--ink);
+        color: var(--bg)
+    }
+
+    .btn-line {
+        border-color: var(--ink);
+        color: var(--ink)
+    }
+
+    .btn-line:hover {
+        background: var(--ink);
+        color: var(--bg)
+    }
+
+    .btn-ink {
+        background: var(--ink);
+        color: var(--bg)
+    }
+
+    /* nav */
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        padding: calc(12px + env(safe-area-inset-top, 0px)) 0 0
+    }
+
+    .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: color-mix(in srgb, var(--surface) 88%, transparent);
+        backdrop-filter: blur(14px);
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        padding: 8px 8px 8px 22px;
+        box-shadow: 0 6px 20px rgba(23, 18, 14, .06)
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 800;
+        font-size: 22px;
+        letter-spacing: -.04em
+    }
+
+    /* .logo b {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: var(--or);
+            color: var(--on-or);
+            display: grid;
+            place-items: center
+        } */
+
+    .links {
+        display: flex;
+        align-items: center;
+        gap: 4px
+    }
+
+    .links a {
+        padding: 9px 15px;
+        border-radius: 99px;
+        color: var(--muted);
+        font-weight: 700;
+        font-size: 15px
+    }
+
+    .links a:hover {
+        color: var(--ink);
+        background: var(--peach)
+    }
+
+    .links .btn {
+        padding: 11px 22px;
+        color: var(--on-or)
+    }
+
+    .links .btn:hover {
+        color: var(--bg)
+    }
+
+    .icon-btn {
+        background: none;
+        border: 0;
+        color: var(--ink);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: grid;
+        place-items: center
+    }
+
+    .icon-btn:hover {
+        background: var(--peach)
+    }
+
+    .menu-btn {
+        display: none
+    }
+
+    .nav-r {
+        display: flex;
+        align-items: center;
+        gap: 2px
+    }
+
+    @media(max-width:800px) {
+        .links {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 22px;
+            right: 22px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 12px;
+            flex-direction: column;
+            align-items: stretch;
+            box-shadow: var(--shadow)
+        }
+
+        .links.open {
+            display: flex
+        }
+
+        .menu-btn {
+            display: grid
+        }
+    }
+
+    /* hero */
+    .hero {
+        padding: 56px 0 30px
+    }
+
+    .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr .9fr;
+        gap: 40px;
+        align-items: center
+    }
+
+    @media(max-width:920px) {
+        .hero-grid {
+            grid-template-columns: 1fr
+        }
+    }
+
+    .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--peach);
+        color: var(--or-d);
+        font-weight: 700;
+        font-size: 14px;
+        padding: 7px 14px;
+        border-radius: 99px
+    }
+
+    @media(prefers-color-scheme:dark) {
+        :root:not([data-theme="light"]) .pill {
+            color: #FDBA74
+        }
+    }
+
+    :root[data-theme="dark"] .pill {
+        color: #FDBA74
+    }
+
+    .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--ok);
+        animation: pulse 1.8s infinite
+    }
+
+    @keyframes pulse {
+        50% {
+            box-shadow: 0 0 0 6px rgba(22, 163, 74, .2)
+        }
+    }
+
+    .hero h1 {
+        font-size: clamp(46px, 8.2vw, 98px);
+        margin: 20px 0 20px
+    }
+
+    .hero h1 em {
+        font-style: normal;
+        background: var(--or);
+        color: var(--on-or);
+        padding: 0 .14em;
+        border-radius: .2em;
+        display: inline-block;
+        transform: rotate(-2deg)
+    }
+
+    .lead {
+        font-size: 19px;
+        color: var(--muted);
+        max-width: 29em;
+        margin: 0 0 28px
+    }
+
+    .search {
+        display: flex;
+        background: var(--surface);
+        border: 2px solid var(--ink);
+        border-radius: 99px;
+        padding: 6px;
+        max-width: 540px
+    }
+
+    .search input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        color: var(--ink);
+        padding: 10px 18px;
+        outline: none
+    }
+
+    .search .btn {
+        padding: 12px 22px
+    }
+
+    .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 22px
+    }
+
+    /* phone */
+    .stage {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 560px
+    }
+
+    .stage::before {
+        content: "";
+        position: absolute;
+        width: min(440px, 92%);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--or)
+    }
+
+    .phone {
+        position: relative;
+        width: 290px;
+        background: var(--surface);
+        border: 8px solid var(--ink);
+        border-radius: 42px;
+        padding: 18px 16px 20px;
+        box-shadow: var(--shadow);
+        transform: rotate(3deg)
+    }
+
+    .phone .top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--muted)
+    }
+
+    .phone .pic {
+        height: 130px;
+        border-radius: 20px;
+        background: var(--peach);
+        display: grid;
+        place-items: center;
+        font-size: 64px;
+        margin: 12px 0
+    }
+
+    .phone h3 {
+        font-size: 20px
+    }
+
+    .phone .sub {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 2px 0 12px
+    }
+
+    .prog {
+        display: grid;
+        gap: 11px;
+        margin: 4px 0 14px
+    }
+
+    .prog div {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-size: 14px;
+        font-weight: 700
+    }
+
+    .prog i {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--ok);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+        font-style: normal
+    }
+
+    .prog .now i {
+        background: var(--or);
+        animation: pulse 1.8s infinite
+    }
+
+    .prog .next {
+        color: var(--muted)
+    }
+
+    .prog .next i {
+        background: var(--line);
+        color: var(--muted)
+    }
+
+    .phone .bar {
+        background: var(--ink);
+        color: var(--bg);
+        border-radius: 16px;
+        padding: 12px 14px;
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center
+    }
+
+    .float {
+        position: absolute;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 10px 14px;
+        box-shadow: var(--shadow);
+        font-size: 14px;
+        font-weight: 700;
+        display: flex;
+        gap: 8px;
+        align-items: center
+    }
+
+    .f1 {
+        top: 70px;
+        left: 0;
+        transform: rotate(-5deg)
+    }
+
+    .f2 {
+        bottom: 70px;
+        right: 0;
+        transform: rotate(4deg)
+    }
+
+    @media(max-width:480px) {
+        .phone {
+            width: 250px
+        }
+
+        .stage {
+            min-height: 520px
+        }
+
+        .f1,
+        .f2 {
+            display: none
+        }
+    }
+
+    section {
+        padding: 84px 0
+    }
+
+    .sec-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 34px
+    }
+
+    .sec-head h2 {
+        font-size: clamp(34px, 5.4vw, 64px)
+    }
+
+    .sec-head p {
+        color: var(--muted);
+        margin: 12px 0 0;
+        max-width: 32em
+    }
+
+    .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px
+    }
+
+    .chip {
+        border: 2px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        padding: 8px 18px;
+        border-radius: 99px;
+        font: 700 14px 'Plus Jakarta Sans', sans-serif;
+        cursor: pointer;
+        transition: .15s
+    }
+
+    .chip:hover {
+        border-color: var(--ink)
+    }
+
+    .chip.on {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--bg)
+    }
+
+    /* listings */
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px
+    }
+
+    .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 10px;
+        transition: transform .2s, box-shadow .2s
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow)
+    }
+
+    .card .pic {
+        height: 170px;
+        border-radius: 20px;
+        display: grid;
+        place-items: center;
+        font-size: 68px;
+        position: relative
+    }
+
+    .heart {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 0;
+        background: rgba(255, 255, 255, .92);
+        color: #17120E;
+        cursor: pointer;
+        display: grid;
+        place-items: center
+    }
+
+    .heart[aria-pressed="true"] {
+        background: var(--or)
+    }
+
+    .heart[aria-pressed="true"] svg {
+        fill: currentColor
+    }
+
+    .card .body {
+        padding: 14px 12px 10px
+    }
+
+    .card h3 {
+        font-size: 19px;
+        letter-spacing: -.02em;
+        line-height: 1.2
+    }
+
+    .meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 14px
+    }
+
+    .meta .price {
+        font-size: 21px;
+        font-weight: 800;
+        color: var(--ink);
+        letter-spacing: -.03em
+    }
+
+    .verified {
+        display: inline-flex;
+        gap: 5px;
+        align-items: center;
+        color: var(--ok);
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 8px
+    }
+
+    .empty {
+        grid-column: 1/-1;
+        text-align: center;
+        color: var(--muted);
+        padding: 40px 0
+    }
+
+    /* bento */
+    .bento {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 18px
+    }
+
+    .tile {
+        border-radius: 32px;
+        padding: 30px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 250px
+    }
+
+    .tile h3 {
+        font-size: clamp(24px, 3vw, 34px);
+        margin: 14px 0 8px
+    }
+
+    .tile p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 26em
+    }
+
+    .tile .ic {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        background: var(--peach);
+        color: var(--or-d);
+        display: grid;
+        place-items: center;
+        font-size: 24px
+    }
+
+    .t1 {
+        grid-column: span 4;
+        background: var(--or);
+        color: var(--on-or);
+        border: 0
+    }
+
+    .t1 p {
+        color: rgba(26, 10, 0, .75)
+    }
+
+    .t1 .ic {
+        background: var(--on-or);
+        color: var(--or)
+    }
+
+    .t2 {
+        grid-column: span 2
+    }
+
+    .t3 {
+        grid-column: span 2
+    }
+
+    .t4 {
+        grid-column: span 4;
+        background: var(--ink);
+        color: var(--bg);
+        border: 0
+    }
+
+    .t4 p {
+        color: #B9ADA2
+    }
+
+    .t4 .ic {
+        background: var(--or);
+        color: var(--on-or)
+    }
+
+    @media(max-width:820px) {
+
+        .t1,
+        .t2,
+        .t3,
+        .t4 {
+            grid-column: 1/-1;
+            min-height: 0
+        }
+    }
+
+    /* how */
+    .how {
+        background: var(--or);
+        color: var(--on-or);
+        border-radius: 48px;
+        margin: 0 12px;
+        padding: 72px 0
+    }
+
+    .how .sec-head p {
+        color: rgba(26, 10, 0, .72)
+    }
+
+    .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        counter-reset: s
+    }
+
+    @media(max-width:820px) {
+        .steps {
+            grid-template-columns: 1fr
+        }
+    }
+
+    .step {
+        background: var(--bg);
+        color: var(--ink);
+        border-radius: 28px;
+        padding: 28px
+    }
+
+    .step::before {
+        counter-increment: s;
+        content: counter(s);
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--ink);
+        color: var(--bg);
+        font-weight: 800;
+        font-size: 20px;
+        margin-bottom: 56px
+    }
+
+    .step h3 {
+        font-size: 26px;
+        margin-bottom: 8px
+    }
+
+    .step p {
+        margin: 0;
+        color: var(--muted)
+    }
+
+    /* dual cta */
+    .duo {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px
+    }
+
+    @media(max-width:760px) {
+        .duo {
+            grid-template-columns: 1fr
+        }
+    }
+
+    .cta {
+        border-radius: 36px;
+        padding: 44px 36px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        min-height: 340px;
+        justify-content: space-between
+    }
+
+    .cta h2 {
+        font-size: clamp(32px, 4.4vw, 52px)
+    }
+
+    .cta p {
+        margin: 12px 0 0;
+        max-width: 22em;
+        opacity: .8
+    }
+
+    .cta.a {
+        background: var(--peach)
+    }
+
+    .cta.b {
+        background: var(--ink);
+        color: var(--bg)
+    }
+
+    .cta.b .btn-line {
+        border-color: var(--bg);
+        color: var(--bg)
+    }
+
+    .cta.b .btn-line:hover {
+        background: var(--bg);
+        color: var(--ink)
+    }
+
+    /* footer */
+    footer {
+        padding: 20px 0 30px
+    }
+
+    .fbox {
+        background: var(--deep);
+        color: var(--on-deep);
+        border-radius: 40px;
+        padding: 56px 40px 28px
+    }
+
+    .fgrid {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr 1fr 1fr;
+        gap: 32px
+    }
+
+    @media(max-width:760px) {
+        .fgrid {
+            grid-template-columns: 1fr 1fr
+        }
+
+        .fbox {
+            padding: 40px 24px 24px
+        }
+    }
+
+    footer h4 {
+        margin: 0 0 14px;
+        font-size: 17px
+    }
+
+    footer ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 9px
+    }
+
+    footer a {
+        color: #B9ADA2
+    }
+
+    footer a:hover {
+        color: var(--or)
+    }
+
+    .big {
+        font-size: clamp(46px, 12vw, 150px);
+        font-weight: 800;
+        letter-spacing: -.06em;
+        line-height: .9;
+        margin: 46px 0 0;
+        color: var(--or);
+        text-align: center
+    }
+
+    .soc {
+        display: flex;
+        gap: 10px
+    }
+
+    .soc a {
+        width: 44px;
+        height: 44px;
+        border: 1px solid #3a3028;
+        border-radius: 50%;
+        display: grid;
+        place-items: center
+    }
+
+    .copy {
+        margin-top: 30px;
+        color: #8C8076;
+        font-size: 14px;
+        text-align: center
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+        * {
+            animation: none !important;
+            transition: none !important
+        }
+
+        html {
+            scroll-behavior: auto
+        }
+    }
+</style>
+
+<body>
+    <div class="cursor"></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="cart" viewBox="0 0 24 24">
+            <circle cx="9" cy="20" r="1.5" />
+            <circle cx="18" cy="20" r="1.5" />
+            <path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6" />
+        </symbol>
+        <symbol id="store" viewBox="0 0 24 24">
+            <path d="M3 9l1.5-5h15L21 9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8" />
+        </symbol>
+        <symbol id="search" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.3-4.3" />
+        </symbol>
+        <symbol id="heart" viewBox="0 0 24 24">
+            <path
+                d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21.8l8.8-8.8a5.2 5.2 0 0 0 0-7.4z" />
+        </symbol>
+        <symbol id="shield" viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="M9 12l2 2 4-4" />
+        </symbol>
+        <symbol id="pin" viewBox="0 0 24 24">
+            <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
+            <circle cx="12" cy="10" r="3" />
+        </symbol>
+        <symbol id="chat" viewBox="0 0 24 24">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </symbol>
+        <symbol id="swap" viewBox="0 0 24 24">
+            <path d="M17 3l4 4-4 4M21 7H7M7 21l-4-4 4-4M3 17h14" />
+        </symbol>
+        <symbol id="menu" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+        </symbol>
+        <symbol id="moon" viewBox="0 0 24 24">
+            <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z" />
+        </symbol>
+        <symbol id="fb" viewBox="0 0 24 24">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+        </symbol>
+        <symbol id="x" viewBox="0 0 24 24">
+            <path d="M4 4l16 16M20 4L4 20" />
+        </symbol>
+        <symbol id="ig" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <path d="M17.5 6.5h.01" />
+        </symbol>
+    </svg>
+
+    <header>
+        <div class="wrap">
+            <div class="nav">
+                <a href="index.html" class="logo" aria-label="Unitrade home"><b>
+                        <img src="./images/app_logo.png" alt="">
+                    </b>unitrade <span style="color: var(--or);">inc.</span></a>
+                <nav class="links" id="links" aria-label="Main">
+                    <a href="#why">Why us</a><a href="#how">How it works</a>
+                    <a href="buyer-login.html">Buyer login</a><a href="seller-login.html">Seller login</a>
+                    <!-- <a href="signup.html" class="btn btn-or">Sign up</a> -->
+                </nav>
+                <div class="nav-r">
+                    <button class="icon-btn" id="theme" aria-label="Toggle dark mode"><svg class="i">
+                            <use href="#moon" />
+                        </svg></button>
+                    <button class="icon-btn menu-btn" id="menu" aria-label="Open menu" aria-expanded="false"><svg
+                            class="i">
+                            <use href="#menu" />
+                        </svg></button>
                 </div>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div class="text-center">
-            <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-                Welcome to <span class="text-teal-600">Unitrade</span>
-            </h1>
-            <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-                The ultimate university trading platform where students can buy, sell, and exchange items within their campus community.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="buyer-login.html" class="bg-teal-600 hover:bg-teal-700 text-white font-bold py-4 px-8 rounded-xl text-lg transition duration-300 shadow-lg hover:shadow-xl">
-                    <i class="fas fa-shopping-cart mr-2"></i>
-                    Start Buying
-                </a>
-                <a href="seller-login.html" class="bg-white hover:bg-gray-50 text-teal-600 font-bold py-4 px-8 rounded-xl text-lg border-2 border-teal-600 transition duration-300 shadow-lg hover:shadow-xl">
-                    <i class="fas fa-store mr-2"></i>
-                    Start Selling
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Features Section -->
-    <div class="bg-white/50 py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-bold text-gray-900 mb-4">Why Choose Unitrade?</h2>
-                <p class="text-lg text-gray-600">Built specifically for university students</p>
-            </div>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="text-center p-6">
-                    <div class="bg-teal-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-shield-alt text-2xl text-teal-600"></i>
+    <main>
+        <div class="wrap hero">
+            <div class="hero-grid">
+                <div>
+                    <span class="pill"><span class="dot"></span>Students trading on campus right now</span>
+                    <h1>Sell it. <em>Swap it.</em> Sorted.</h1>
+                    <p class="lead">Unitrade Inc. is the marketplace for your university. Find textbooks, tech and dorm
+                        gear
+                        from verified students, then meet on campus to hand it over.</p>
+                    <form class="search" id="searchForm" role="search">
+                        <input id="q" type="search" placeholder="What are you looking for?"
+                            aria-label="Search listings">
+                        <button class="btn btn-or" type="submit"><svg class="i">
+                                <use href="#search" />
+                            </svg>Search</button>
+                    </form>
+                    <div class="cta-row">
+                        <a href="buyer-login.html" class="btn btn-ink"><svg class="i">
+                                <use href="#cart" />
+                            </svg>Start buying</a>
+                        <a href="seller-login.html" class="btn btn-line"><svg class="i">
+                                <use href="#store" />
+                            </svg>Start selling</a>
                     </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Secure & Verified</h3>
-                    <p class="text-gray-600">University email verification ensures all users are legitimate students</p>
                 </div>
-                <div class="text-center p-6">
-                    <div class="bg-teal-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-map-marker-alt text-2xl text-teal-600"></i>
+                <div class="stage" aria-hidden="true">
+                    <div class="phone">
+                        <div class="top"><span>Your order</span><span>Campus pickup</span></div>
+                        <div class="pic">💻</div>
+                        <h3>Dell Latitude laptop</h3>
+                        <div class="sub">Sold by a verified student</div>
+                        <div class="prog">
+                            <div><i>✓</i>Listing confirmed</div>
+                            <div><i>✓</i>Price agreed in chat</div>
+                            <div class="now"><i>•</i>Meeting at the library gate</div>
+                            <div class="next"><i>4</i>Pay and collect</div>
+                        </div>
+                        <div class="bar"><span>GH₵ 2,100</span><b>4:30 pm</b></div>
                     </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Campus Local</h3>
-                    <p class="text-gray-600">Trade with fellow students on your campus for easy meetups</p>
-                </div>
-                <div class="text-center p-6">
-                    <div class="bg-teal-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-mobile-alt text-2xl text-teal-600"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Easy to Use</h3>
-                    <p class="text-gray-600">Simple interface designed for quick and easy trading</p>
+                    <div class="float f1"><svg class="i" style="color:var(--ok)">
+                            <use href="#shield" />
+                        </svg>Verified student</div>
+                    <div class="float f2"><svg class="i" style="color:var(--or)">
+                            <use href="#pin" />
+                        </svg>2 min walk</div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Footer -->
-    <footer class="bg-teal-800 text-white py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-4 gap-8">
-                <div>
-                    <h3 class="text-lg font-semibold mb-4">Unitrade</h3>
-                    <p class="text-teal-200">Connecting university students through safe and secure trading.</p>
+        <section id="why" style="padding-top:20px">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div>
+                        <h2>Made for student life</h2>
+                        <p>Quick to use between lectures, safe enough to trust, close enough to walk to.</p>
+                    </div>
                 </div>
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
-                    <ul class="space-y-2">
-                        <li><a href="buyer-login.html" class="text-teal-200 hover:text-white">Buyer Login</a></li>
-                        <li><a href="seller-login.html" class="text-teal-200 hover:text-white">Seller Login</a></li>
-                        <li><a href="signup.html" class="text-teal-200 hover:text-white">Signup</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Support</h4>
-                    <ul class="space-y-2">
-                        <li><a href="#" class="text-teal-200 hover:text-white">Help Center</a></li>
-                        <li><a href="#" class="text-teal-200 hover:text-white">Contact Us</a></li>
-                        <li><a href="#" class="text-teal-200 hover:text-white">Privacy Policy</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
-                    <div class="flex space-x-4">
-                        <a href="https://www.facebook.com/share/1FNnqRwvzF/?mibextid=wwXIfr " class="text-teal-200 hover:text-white"><i class="fab fa-facebook text-xl"></i></a>
-                        <a href="https://x.com/theunitradeapp?s=21 " class="text-teal-200 hover:text-white"><i class="fab fa-twitter text-xl"></i></a>
-                        <a href="https://www.instagram.com/theunitradeapp?igsh=MXJmMmQ4Ym1taW9pYg%3D%3D&utm_source=qr " class="text-teal-200 hover:text-white"><i class="fab fa-instagram text-xl"></i></a>
+                <div class="bento">
+                    <div class="tile t1">
+                        <div class="ic"><svg class="i">
+                                <use href="#shield" />
+                            </svg></div>
+                        <div>
+                            <h3>Only real students</h3>
+                            <p>Everyone signs up with a university email, so you always know who you are trading with.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="tile t2">
+                        <div class="ic"><svg class="i">
+                                <use href="#pin" />
+                            </svg></div>
+                        <div>
+                            <h3>Right on campus</h3>
+                            <p>Meet at the library, canteen or hall gate.</p>
+                        </div>
+                    </div>
+                    <div class="tile t3">
+                        <div class="ic"><svg class="i">
+                                <use href="#chat" />
+                            </svg></div>
+                        <div>
+                            <h3>Chat first</h3>
+                            <p>Ask questions and agree a price before you meet.</p>
+                        </div>
+                    </div>
+                    <div class="tile t4">
+                        <div class="ic"><svg class="i">
+                                <use href="#heart" />
+                            </svg></div>
+                        <div>
+                            <h3>Save it for later</h3>
+                            <p>Heart the items you like and come back when payday or allowance lands.</p>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="border-t border-teal-700 mt-8 pt-8 text-center">
-                <p class="text-teal-200">&copy; 2025 TheUnitradeApp. All rights reserved.</p>
+        </section>
+
+        <section id="how" class="how">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div>
+                        <h2>Three steps, zero shipping</h2>
+                        <p>From sign up to handover, everything happens between you and another student.</p>
+                    </div>
+                </div>
+                <div class="steps">
+                    <div class="step">
+                        <h3>Sign up</h3>
+                        <p>Use your student email to create a verified account in under a minute.</p>
+                    </div>
+                    <div class="step">
+                        <h3>List or find</h3>
+                        <p>Post a photo and a price, or search for exactly what you need.</p>
+                    </div>
+                    <div class="step">
+                        <h3>Meet and swap</h3>
+                        <p>Pick a public campus spot, check the item, then pay and collect.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="padding-bottom:30px">
+            <div class="wrap">
+                <div class="duo">
+                    <div class="cta a">
+                        <div>
+                            <h2>Need something?</h2>
+                            <p>Textbooks, clothes and electronics at student prices. Hop on here,
+                                select the items you wish to purchase, add to cart, and place your order.
+                                It's as simple as that.
+
+                            </p>
+                        </div>
+                        <a href="buyer-login.html" class="btn btn-line">Buyer Login</a>
+                    </div>
+                    <div class="cta b">
+                        <div>
+                            <h2>Got stuff to sell?</h2>
+                            <p>Turn what you no longer use into cash this week. Publish your products online, whether
+                                new, old, or the ones you're no longer using, for other interested students to purchase.
+                            </p>
+                        </div>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="seller-login.html"
+                                class="btn btn-line">Seller login</a>
+                        </div>
+                    </div>
+                </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="fbox">
+                <div class="fgrid">
+                    <div>
+                        <div class="logo" style="margin-bottom:12px" aria-label="Unitrade home">
+                            <b><img src="./images/app_logo.png" alt="">
+                            </b>unitrade <span style="color: var(--or);">inc.</span>
+                        </div>
+
+                        <p style="color:#B9ADA2;margin:0;max-width:22em">Connecting university students through safe and
+                            secure trading.</p>
+                    </div>
+                    <div>
+                        <h4>Quick links</h4>
+                        <ul>
+                            <li><a href="buyer-login.html">Buyer login</a></li>
+                            <li><a href="seller-login.html">Seller login</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Help center</a></li>
+                            <li><a href="#">Contact us</a></li>
+                            <li><a href="#">Privacy policy</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Follow us</h4>
+                        <div class="soc">
+                            <a href="https://www.facebook.com/share/1FNnqRwvzF/?mibextid=wwXIfr"
+                                aria-label="Facebook"><svg class="i">
+                                    <use href="#fb" />
+                                </svg></a>
+                            <a href="https://x.com/theunitradeapp" aria-label="X"><svg class="i">
+                                    <use href="#x" />
+                                </svg></a>
+                            <a href="https://www.instagram.com/theunitradeapp?igsh=MXJmMmQ4Ym1taW9pYg%3D%3D&utm_source=qr"
+                                aria-label="Instagram"><svg class="i">
+                                    <use href="#ig" />
+                                </svg></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="big" aria-hidden="true"><span style="color:white;">unitrade </span>inc.</div>
+                <div class="copy">© 2025 TheUnitradeApp. All rights reserved.</div>
             </div>
         </div>
     </footer>
+    <div class="cursor-glow"></div>
 
     <script>
-        // Simple navigation and form handling
-        document.addEventListener('DOMContentLoaded', function() {
-            // Add smooth scrolling for anchor links
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    document.querySelector(this.getAttribute('href')).scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                });
-            });
+        document.getElementById('searchForm').addEventListener('submit', e => { e.preventDefault(); location.href = 'buyer-login.html' });
+        const links = document.getElementById('links'), mb = document.getElementById('menu');
+        mb.addEventListener('click', () => { const o = links.classList.toggle('open'); mb.setAttribute('aria-expanded', o) });
+        links.addEventListener('click', e => { if (e.target.closest('a')) links.classList.remove('open') });
+        document.getElementById('theme').addEventListener('click', () => { const r = document.documentElement; r.dataset.theme = getComputedStyle(r).colorScheme === 'dark' ? 'light' : 'dark' });
+    </script>
+
+    <script>
+        const cursor = document.querySelector(".cursor");
+        const glow = document.querySelector(".cursor-glow");
+
+        let mouseX = 0;
+        let mouseY = 0;
+
+        document.addEventListener("mousemove", (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            cursor.style.left = mouseX + "px";
+            cursor.style.top = mouseY + "px";
+
+            glow.style.left = mouseX + "px";
+            glow.style.top = mouseY + "px";
+
+            // Create random particles
+            const particle = document.createElement("div");
+            particle.className = "particle";
+
+            particle.style.left = mouseX + (Math.random() * 12 - 6) + "px";
+            particle.style.top = mouseY + (Math.random() * 12 - 6) + "px";
+
+            // Random particle sizes
+            const size = Math.random() * 6 + 3;
+            particle.style.width = size + "px";
+            particle.style.height = size + "px";
+
+            document.body.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 800);
         });
     </script>
+
 </body>
+
 </html>
