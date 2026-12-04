@@ -10,7 +10,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <script src="js/firebase-config-public.js"></script>
     <script src="js/firebase-init.js"></script>
-        <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 
 
 </head>
@@ -72,7 +72,7 @@
 </style>
 
 <body>
-     <header class="top">
+    <header class="top">
         <div class="wrap">
             <div class="nav">
                 <a href="buyer-dashboard.html" class="logo" aria-label="Dashboard | Buyer"><b>
@@ -81,7 +81,6 @@
                 <nav class="links" id="links">
                     <a href="buyer-dashboard.html" class="on">Dashboard</a>
                     <a href="buyer-orders.html">My orders</a>
-                    <a href="seller-dashboard.html">Sell</a>
                     <div class="menu d-only">
                         <button id="profileBtn" aria-haspopup="true" aria-expanded="false"><span
                                 class="name">Loading...</span> &#9662;</button>
@@ -90,6 +89,7 @@
                             <button class="logout">Logout</button>
                         </div>
                     </div>
+                    <a style="color:var(--or);" href="seller-dashboard.html">Sell</a>
                     <a href="profile-settings.html" class="m-only">Settings</a>
                     <span class="who m-only name" style="padding:9px 15px">Loading...</span>
                     <button class="logout m-only" style="color:var(--err)">Logout</button>
@@ -106,7 +106,7 @@
             <form class="search" id="searchForm" role="search">
                 <input class="input" type="search" id="searchInput" placeholder="Search products..."
                     aria-label="Search products">
-                <button class="btn btn-or" type="submit">Search</button>
+                <p> <button class="btn btn-or" type="submit">Search</button></p>
             </form>
         </section>
 
